@@ -54,7 +54,7 @@ svg.chart{width:100%;height:auto;display:block;border-radius:8px;background:var(
 .mapcr{position:absolute;right:6px;bottom:4px;font-size:10.5px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}.mapbox .tl{filter:grayscale(.2)}:root[data-theme=dark] .mapbox .tl{filter:invert(.93) hue-rotate(180deg) saturate(.55) brightness(.92)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mapbox .tl{filter:invert(.93) hue-rotate(180deg) saturate(.55) brightness(.92)}}
 .rr{cursor:pointer}.rr:hover td{background:var(--panel2)}.rr.on td{background:var(--panel2);color:var(--trace)}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-#drop{border:2px dashed var(--line);border-radius:10px;padding:14px;margin:12px 14px 4px;text-align:center;color:var(--mut);font-size:13px}.it>div{min-width:0}.it .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#drop.over{border-color:var(--lime);color:var(--ink)}
+.it>div{min-width:0}.it .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 pre{background:#06090c;color:#9fb0c0;border-radius:8px;padding:10px;max-height:200px;overflow:auto;font-size:12px;white-space:pre-wrap;margin:8px 0 0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}.modal.hid{display:none}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mut{color:var(--mut)}.ok{color:var(--ok)}.err{color:var(--err)}.warn{color:var(--warn)}.hid{display:none}
@@ -76,6 +76,26 @@ pre{background:#06090c;color:#9fb0c0;border-radius:8px;padding:10px;max-height:2
 :root[data-theme=light] .edtools button,:root[data-theme=light] .edleg,:root[data-theme=light] .edhint{color:var(--ink)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .edtools button,:root:not([data-theme=dark]) .edleg,:root:not([data-theme=dark]) .edhint{color:var(--ink)}}
 #ed_right h2{margin-bottom:6px}#ed_right .kv{padding:2px 0}#ed_right .edh{margin:6px 0 2px}#ed_right .seg{margin:2px 0 4px}#ed_right .seg button{padding:5px 2px}
+.libtn{position:relative;flex:none}.ldot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--lime)}.ldot.hid{display:none}
+.libtn.busy{border-color:var(--lime);color:var(--lime)}
+#lsum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut);min-height:31px;flex:none}#lsum .lload{flex-basis:100%;display:flex;align-items:center}#lsum .lbar{flex:1;height:5px;margin-left:10px;border-radius:99px;background:var(--line);overflow:hidden}#lsum .lbar i{display:block;height:100%;border-radius:99px;background:var(--trace)}
+.thumb.wait{display:flex;align-items:center;justify-content:center}.thumb.wait .spin{width:18px;height:18px;margin:0}#lsum .spin,#rlist .spin{animation-delay:var(--sd,0s)}
+#lsum .chip{padding:1px 9px;font-size:12px;text-transform:none;letter-spacing:0}
+#lpop{position:absolute;left:8px;right:8px;top:58px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 14px 14px;box-shadow:0 14px 40px rgba(0,0,0,.45);max-height:calc(100% - 68px);overflow:auto}#lpop.hid{display:none}
+#lpop .lab{font-size:12px;color:var(--mut);margin:10px 0 5px}#lpop .rg{gap:6px;flex-wrap:nowrap;margin:8px 0 0}#lpop .rg .lab{flex:1;margin:0}#lpop .rg input{width:72px;text-align:center}
+.marks{position:relative;height:13px;margin:-3px 8px 0;font-size:11px;line-height:13px;color:var(--mut)}.marks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.marks span:first-child{transform:translateX(-8px)}.marks span:last-child{transform:translateX(calc(8px - 100%))}
+.dual{position:relative;height:24px;margin:1px 0 0}.dual .trk{position:absolute;left:8px;right:8px;top:10px;height:4px;border-radius:99px;background:var(--line)}.dual .trk i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--trace)}
+.dual input[type=range]{position:absolute;left:0;top:0;width:100%;height:24px;margin:0;padding:0;background:none;border:0;-webkit-appearance:none;appearance:none;pointer-events:none}
+.dual input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--lime);border:2px solid var(--trace);cursor:grab}
+.dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--trace);cursor:grab}.dual input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--ink)}
+#rlist .it{grid-template-columns:22px 62px minmax(0,1fr) auto;min-height:66px}
+#lfoot{flex-wrap:nowrap;padding-left:12px;padding-right:12px}#lfoot span{min-width:0;overflow:hidden;text-overflow:ellipsis}#lfoot button{flex:none}#lfoot button.p,#lfoot #lmap{padding:7px 10px}
+.sti{display:flex;gap:8px;align-items:center;color:var(--mut)}.sti svg,.hint svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}.sti .ok{color:var(--ok)}.sti .bad{color:var(--err)}.sti .wn{color:var(--warn)}.sti .go{color:var(--lime)}
+#lpanel.over{outline:2px dashed var(--lime);outline-offset:-6px}#b_dev{padding:6px 14px;font-size:13.5px;flex-wrap:nowrap;gap:8px}.hint{cursor:help;display:inline-flex}
+#kmenu{position:absolute;right:8px;top:58px;z-index:7;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px;min-width:300px}#kmenu.hid{display:none}#kmenu .lab{font-size:12px;color:var(--mut);padding:4px 10px}#kmenu button{text-align:left;border:1px solid transparent;background:transparent;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:400;padding:8px 10px;border-radius:6px}#kmenu button:hover:not(:disabled){background:var(--panel2)}#kmenu label{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:6px;font-size:13.5px;cursor:pointer}#kmenu label:hover{background:var(--panel2)}#kmenu button.p{background:var(--lime);border-color:var(--lime);color:var(--on-lime);text-align:center;font-weight:700;margin:4px 4px 6px}#kmenu button.p:hover:not(:disabled){background:var(--lime)}
+.sorts{display:flex;gap:2px;align-items:center}.sb{background:transparent;border:1px solid transparent;border-radius:12px;padding:2px 9px;font-size:12.5px;font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0}.sb.on{background:var(--panel2);border-color:var(--lime);color:var(--ink);font-weight:700}.sb i{font-style:normal;margin-left:4px}
+#favs{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:4px 10px 4px 13px}#favs.hid{display:none}#favs.warn{color:var(--warn);border-color:var(--warn)}#favs .go{color:var(--lime);font-weight:700}
+.dlg{z-index:90}.dlg .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;width:min(520px,94vw);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.55)}.dlg .txt{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere}.dlg .jact{margin-top:18px}.dlg button{min-width:96px}.dlg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .updtag{background:transparent;color:var(--lime);border:1px solid var(--lime);border-radius:99px;padding:3px 12px;font-size:12px;white-space:nowrap}.updtag:hover{background:var(--lime);color:var(--on-lime)}</style></head><body>
 <div class="shell">
  <nav class="rail">
@@ -87,7 +107,7 @@ pre{background:#06090c;color:#9fb0c0;border-radius:8px;padding:10px;max-height:2
   <button class="nav" data-t="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Carte</button>
  </nav>
  <div class="content">
-  <div class="bar"><div id="lcd" class="lcd off num"><span>HORS LIGNE</span></div><span id="status" class="status">Recherche du compteur…</span><span style="flex:1"></span><button id="upd" class="updtag hid" title="Une version plus récente est publiée sur GitHub : cliquer pour ouvrir sa page (rien n'est téléchargé ni installé automatiquement)">⬆ <span>Mise à jour disponible</span> <b id="updv"></b></button><button id="lang" class="ibtn" title="Langue / Language"></button><button id="theme" class="ibtn" title="Thème"></button><button id="syncnow">Actualiser</button><button id="quit" title="Referme proprement la session du compteur et arrête le programme">Quitter</button></div>
+  <div class="bar"><div id="lcd" class="lcd off num"><span>HORS LIGNE</span></div><span id="status" class="status">Recherche du compteur…</span><span id="favs" class="hid"></span><span style="flex:1"></span><button id="upd" class="updtag hid" title="Une version plus récente est publiée sur GitHub : cliquer pour ouvrir sa page (rien n'est téléchargé ni installé automatiquement)">⬆ <span>Mise à jour disponible</span> <b id="updv"></b></button><button id="lang" class="ibtn" title="Langue / Language"></button><button id="theme" class="ibtn" title="Thème"></button><button id="syncnow">Actualiser</button><button id="quit" title="Referme proprement la session du compteur et arrête le programme">Quitter</button></div>
   <div class="road" id="road"><i id="roadfill"></i></div>
   <main class="fill">
    <div id="banners"></div>
@@ -106,16 +126,22 @@ pre{background:#06090c;color:#9fb0c0;border-radius:8px;padding:10px;max-height:2
 
    <section id="t_routes" class="hid">
     <div class="grid" style="grid-template-columns:minmax(380px,470px) 1fr">
-     <div class="panel" style="overflow:hidden">
-      <div class="tools"><input id="lq" placeholder="Filtrer par nom…" size="14" style="flex:1;min-width:100px"><button id="radd" title="Ajouter un fichier GPX (Komoot, etc.)">+ GPX</button><button id="rkom" title="Votre compte Komoot">Komoot</button><input id="file" type="file" accept=".gpx" hidden></div>
-      <div class="tools" id="lchips" style="gap:6px;padding:8px 14px"></div>
-      <div class="tools" id="lsort" style="gap:6px;padding:8px 14px"></div>
+     <div class="panel" id="lpanel" style="overflow:hidden;position:relative">
+      <div class="tools" style="gap:6px;flex-wrap:nowrap"><input id="lq" placeholder="Filtrer par nom…" size="14" style="flex:1;min-width:0">
+       <button id="lfbtn" class="ibtn libtn" title="Filtres et tri" aria-label="Filtres et tri"><svg viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.6V18l-4 2.4v-7.8z"/></svg><i id="lfdot" class="ldot hid"></i></button>
+       <button id="rkom" class="ibtn libtn" title="Komoot : choisir les listes et actualiser" aria-label="Komoot"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/></svg></button>
+       <button id="radd" class="ibtn libtn" title="Ajouter un fichier GPX (Komoot, etc.), ou déposez-le sur la liste" aria-label="Ajouter un fichier GPX"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 11v6M9 14h6"/></svg></button><input id="file" type="file" accept=".gpx" hidden></div>
+      <div id="lsum">Lecture…</div>
+      <div id="lpop" class="hid">
+       <div class="lab">Afficher</div><div class="row" id="lchips" style="gap:6px"></div>
+       <div id="lranges"></div>
+       <div class="row" style="justify-content:space-between;margin-top:14px"><button id="lreset">Réinitialiser</button><button id="lclose">Fermer</button></div>
+      </div>
+      <div id="kmenu" class="hid"></div>
       <div id="rlist" style="max-height:calc(100vh - 360px);overflow:auto"><div class="mut" style="padding:18px">Lecture…</div></div>
-      <div id="drop">Glissez un fichier .gpx ici</div>
-      <div class="tools" id="lfoot" style="border-top:1px solid var(--line);border-bottom:0"></div>
-      <p class="mut" style="font-size:12.5px;margin:0;padding:6px 14px 12px">Le compteur garde 20 favoris au plus. Un parcours ajouté n'apparaît qu'après un redémarrage du compteur, et FlowSync l'effacerait à sa prochaine synchro.</p>
+      <div class="tools hid" id="lfoot" style="border-top:1px solid var(--line);border-bottom:0;gap:8px"></div>
      </div>
-     <div id="rdetail" class="panel pad"><span class="mut">Choisissez un parcours pour voir son tracé et ses chiffres clés. Cochez ceux à écrire sur le compteur : les parcours Komoot et les fichiers GPX qui n'y sont pas encore.</span></div>
+     <div id="rdetail" class="panel pad"><span class="mut">Choisissez un parcours pour voir son tracé et ses chiffres clés. Cochez-en pour les envoyer au compteur.</span></div>
     </div>
    </section>
 
@@ -187,9 +213,8 @@ const _EX=new Map(Object.entries(I18N.ex||{})),_PAT=(I18N.pat||[]).map(([k,v])=>
 function tr(s){if(LANG==="fr"||!s||typeof s!=="string")return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2].replace(/\s+/g," ");if(!core)return s;
  let out=_EX.get(core);if(out===undefined)for(const p of _PAT){const r=p.re.exec(core);if(r){out=p.v.replace(/\{(\d+)\}/g,(_,i)=>{const c=r[+i+1];return c===undefined?"":tr(c)});break}}
  if(out===undefined&&core.includes("\n")===false&&s.includes("\n")){return s.split("\n").map(l=>l.trim()?tr(l):l).join("\n")}
- return out===undefined?s:m[1]+out+m[3]}
+ return out===undefined?s:(core[0]===":"&&out[0]===":"?"":m[1])+out+m[3]}   /* en anglais, pas d'espace avant « : » */
 if(LANG!=="fr"){
- const _al=window.alert.bind(window),_co=window.confirm.bind(window);window.alert=m=>_al(tr(String(m)));window.confirm=m=>_co(tr(String(m)));
  const trText=n=>{const v=n.nodeValue,r=tr(v);if(r!==v)n.nodeValue=r};
  const trAttrs=e=>{for(const a of ["title","placeholder","aria-label"]){const v=e.getAttribute&&e.getAttribute(a);if(v){const r=tr(v);if(r!==v)e.setAttribute(a,r)}}};
  const trTree=root=>{if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.tagName))return;trAttrs(root);
@@ -202,7 +227,20 @@ if(LANG!=="fr"){
 (()=>{let n=0;const send=(m,s,l)=>{if(n++>20)return;try{fetch("/api/clientlog",{method:"POST",headers:{"X-Token":TOKEN},body:JSON.stringify({message:m,source:s,line:l})}).catch(()=>{})}catch(e){}};
  addEventListener("error",e=>send(e.message,e.filename,e.lineno));addEventListener("unhandledrejection",e=>send("Promesse rejetée : "+(e.reason&&e.reason.message||e.reason),"",0))})();
 const TOKEN="__TOKEN__",$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function api(p,o={}){const r=await fetch(p,{...o,headers:{...(o.headers||{}),"X-Token":TOKEN}});return r.json()}
+/* messages et confirmations dans la page (celles du navigateur affichent « 127.0.0.1 indique ») : une à la fois ; Échap = annuler */
+let DLGQ=Promise.resolve();
+function dialog(msg,confirming,danger){const p=DLGQ.then(()=>new Promise(done=>{const back=document.activeElement,m=document.createElement("div");m.className="modal dlg";
+  m.innerHTML=`<div class="box" role="alertdialog" aria-modal="true"><div class="txt"></div><div class="jact">${confirming?'<button class="no">Annuler</button>':""}<button class="p ok">OK</button></div></div>`;
+  m.querySelector(".txt").textContent=tr(String(msg));document.body.appendChild(m);
+  const ok=m.querySelector(".ok"),no=m.querySelector(".no"),end=v=>{removeEventListener("keydown",key,true);m.remove();if(back&&back.isConnected)back.focus();done(v)};
+  const key=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();end(false)}else if(e.key==="Tab"){e.preventDefault();(no&&document.activeElement===ok?no:ok).focus()}};
+  addEventListener("keydown",key,true);m.onclick=e=>e.stopPropagation();ok.onclick=()=>end(true);if(no)no.onclick=()=>end(false);(danger&&no?no:ok).focus()}));DLGQ=p;return p}
+const ask=(msg,danger)=>dialog(msg,true,danger);
+window.alert=m=>{dialog(m,false)};
+/* écritures sur le compteur en cours: « Quitter » attend qu'elles se terminent, et aucune nouvelle ne commence ensuite */
+const DEVW=["/api/put-route","/api/update-route","/api/remove-route","/api/set-time"];let WRITES=0,QUITTING=false;
+async function api(p,o={}){const w=DEVW.includes(p);if(w&&QUITTING)return new Promise(()=>{});if(w)WRITES++;
+ try{const r=await fetch(p,{...o,headers:{...(o.headers||{}),"X-Token":TOKEN}});return await r.json()}finally{if(w)WRITES--}}
 const dur=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return `${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`};
 const MOIS=LANG==="fr"?["JAN","FÉV","MAR","AVR","MAI","JUN","JUL","AOÛ","SEP","OCT","NOV","DÉC"]:["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],
  JOURS=LANG==="fr"?["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"]:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],LOC=LANG==="fr"?"fr-FR":"en-US",TO=LANG==="fr"?"à":"to";
@@ -221,6 +259,11 @@ function banner(id,html,cls){let e=$("b_"+id);if(!html){e&&e.remove();return}if(
 /* compteur: état, puis lecture automatique du profil, de l'heure et des nouvelles séances */
 /* Une seule session avec le compteur: recherche, état, heure et profil, puis lecture des nouvelles séances */
 let PROFILE=null,retryT=null;
+const svgi=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,LI={info:svgi('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>'),
+ device:svgi('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 18h4"/>'),ok:svgi('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'),
+ diff:svgi('<path d="M12 4l9 16H3zM12 10v4M12 17.5v.5"/>'),unk:svgi('<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.8M12 16.5v.5"/>'),
+ send:svgi('<path d="M12 19V5M6 11l6-6 6 6"/>'),off:svgi('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>'),
+ trash:svgi('<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>'),close:svgi('<path d="M6 6l12 12M18 6L6 18"/>')};
 const battIcon=p=>{const v=Math.max(0,Math.min(100,+p||0)),h=v*15.6/100,c=v<=15?"var(--err)":v<=30?"var(--amber)":"currentColor";
  return`<svg class="ico" viewBox="0 0 24 24"><rect x="9.3" y="1.6" width="5.4" height="2.2" rx=".7" fill="currentColor"/><rect x="6.9" y="3.8" width="10.2" height="18.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8.6" y="${(20.4-h).toFixed(1)}" width="6.8" height="${h.toFixed(1)}" rx=".7" fill="${c}"/></svg>`};
 const DRIVE='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9.5 2.6h8A2 2 0 0 1 19.5 4.6v14.8a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V7.7z"/><path d="M9.2 5.6v3M12 5.6v3M14.8 5.6v3"/></svg>';
@@ -239,14 +282,21 @@ let _unitsSeen=null;function unitsSeen(p){if(p&&typeof p.metric==="boolean"&&_un
 $("lang").textContent=LANG.toUpperCase();$("lang").style.fontWeight="700";$("lang").onclick=async()=>{await api("/api/lang",{method:"POST",body:JSON.stringify({lang:LANG==="fr"?"en":"fr"})});location.reload()};
 function lcdSearch(){$("lcd").className="lcd off num";$("lcd").innerHTML="<span>RECHERCHE…</span>"}
 function showOffline(){connected=false;PROFILE=null;$("lcd").className="lcd off num";$("lcd").innerHTML="<span>HORS LIGNE</span>";$("status").textContent="Compteur non détecté";
- banner("dev","Compteur non détecté. Branchez-le au PC avec le câble USB et vérifiez qu'il est allumé. S'il est branché mais ne répond pas : débranchez puis rebranchez le câble. Nouvelle recherche automatique toutes les 10 secondes.","err")}
+ banner("dev",`<span>Compteur non détecté. Nouvelle recherche toutes les 10 secondes.</span><span class="hint" title="Branchez-le au PC avec le câble USB et vérifiez qu'il est allumé. S'il est branché mais ne répond pas : débranchez puis rebranchez le câble.">${LI.info}</span>`,"err")}
 function showStatus(s){connected=true;banner("dev","");$("lcd").className="lcd num";
  $("lcd").innerHTML=`<span title="Batterie du compteur">${battIcon(s.battery)}${s.battery??"?"}%</span>${s.free_gb!=null?`<span title="Espace libre sur le compteur">${DRIVE}${s.free_gb} ${LANG==="fr"?"Go":"GB"}</span>`:""}`}
 function showClock(p){const d=p.drift_s;
  if(Math.abs(d)>20){const m=Math.abs(d)>=90?`${Math.round(Math.abs(d)/60)} min`:`${Math.abs(d)} s`;
   banner("clock",`<span>Le compteur est ${d<0?"en retard":"en avance"} d'environ <b>${m}</b> (il indique ${esc(p.local_time)}).</span><button class="p" id="fixclock">Régler l'heure</button>`,"");$("fixclock").onclick=setTime}else banner("clock","")}
-async function setTime(){if(!confirm("Régler l'heure du compteur sur celle de ce PC ?"))return;const r=await api("/api/set-time",{method:"POST"});
- if(r.error)alert(r.error);else{banner("clock","");$("timestate").textContent=`Heure réglée : ${r.set_to_local}`;PROFILE=null;loadProfile()}}
+let CLOCKBUSY=false;
+async function setTime(){if(CLOCKBUSY||!await ask("Régler l'heure du compteur sur celle de ce PC ?"))return;CLOCKBUSY=true;$("settime").disabled=true;
+ /* le compteur n'accepte qu'une opération à la fois: pendant la lecture des séances, le réglage attend son tour */
+ const wait=`<span>${SPIN}<span>${syncing?"L'heure sera réglée dès la fin de la lecture en cours…":"Réglage de l'heure…"}</span></span>`;banner("clock",wait,"");$("timestate").innerHTML=wait;
+ try{const r=await api("/api/set-time",{method:"POST"});
+  if(r.error){$("timestate").textContent="";if(PROFILE)showClock(PROFILE);else banner("clock","");alert(r.error);return}
+  PROFILE=r.profile;showClock(PROFILE);$("timestate").textContent=`Heure réglée : ${r.set_to_local}`;
+  if(!$("t_device").classList.contains("hid"))renderProfile(PROFILE)}
+ finally{CLOCKBUSY=false;$("settime").disabled=false}}
 
 /* lecture avec animation: route qui défile tant que la taille est inconnue, puis barre de progression */
 function road(mode,pct){const r=$("road");r.className="road "+(mode?"on":"")+(mode==="ind"?" ind":"");if(mode==="pct")$("roadfill").style.width=pct+"%"}
@@ -273,7 +323,7 @@ $("syncnow").onclick=()=>{connected=false;startSync()};
 function thumb(sh){if(!sh||sh.length<2)return'<div class="thumb"></div>';return`<svg class="thumb" viewBox="-6 -6 112 112"><path d="M${sh.map(p=>p.join(",")).join(" L")}"/></svg>`}
 async function loadSessions(){SESS=await api("/api/sessions");SVC=await api("/api/services");const on=SVC.intervals.configured;
  const A=SVC.auto||{},onk=!!(SVC.komoot&&SVC.komoot.connected);$("au_iv").checked=!!A.intervals;$("au_gpx").checked=!!A.gpx;$("au_kom").checked=!!A.komoot;$("au_ivnote").textContent=on?"":"(configurez d'abord Intervals.icu ci-dessus)";$("au_komnote").textContent=onk?"":"(connectez-vous d'abord à Komoot ci-dessus)";
- $("sendsel").classList.toggle("hid",!on);$("sendkom").classList.toggle("hid",!onk);renderConnKomoot();$("sv_intervals").textContent=on?"— configuré":"— non configuré";if(on){$("iv_id").value=SVC.intervals.athlete_id||"0";$("iv_key").placeholder="•••••• clé enregistrée sur ce PC";$("iv_key").title="Une clé est déjà enregistrée : collez-en une autre pour la remplacer"}else $("iv_key").placeholder="Clé d'API";renderList();if(CUR)showDetail(CUR)}
+ $("sendsel").classList.toggle("hid",!on);$("sendkom").classList.toggle("hid",!onk);renderConnKomoot();$("sv_intervals").textContent=on?"— configuré":"— non configuré";if(on){$("iv_id").value=SVC.intervals.athlete_id||"0";$("iv_key").placeholder="•••••• clé enregistrée sur ce PC";$("iv_key").title="Une clé est déjà enregistrée : collez-en une autre pour la remplacer"}else $("iv_key").placeholder="Clé d'API";renderList();if(CUR)showDetail(CUR);listRoutes()}
 function renderList(){if(!SESS.length)return;
  $("list").innerHTML=SESS.map(x=>{const[y,m,d]=x.start_local.slice(0,10).split("-");return`<div class="it ${x.id===CUR?"on":""}" data-id="${x.id}"><input type="checkbox" class="cb" data-id="${x.id}" ${SEL.has(x.id)?"checked":""}>${thumb(x.shape)}
   <div><div class="d num">${+d} ${MOIS[+m-1]}<small>${y} · ${x.start_local.slice(11)}</small></div><div class="s"><span class="num" style="font-size:17px;color:var(--ink)">${D(x.distance_km)}</span> ${UD} · ${dur(x.duration_s)}${x.hr_avg?" · "+x.hr_avg+" bpm":""}${x.sent&&x.sent.includes("intervals")?' · <span class="ok">✓ Intervals</span>':""}${x.sent&&x.sent.includes("komoot")?' · <span class="ok">✓ Komoot</span>':""}</div></div></div>`}).join("");
@@ -283,10 +333,10 @@ function updSel(){$("zip").disabled=!SEL.size;$("sendsel").disabled=!SEL.size;$(
 $("all").onchange=()=>{SEL=$("all").checked?new Set(SESS.map(x=>x.id)):new Set();renderList()};
 $("zip").onclick=async()=>{$("zip").disabled=true;const r=await fetch("/api/zip",{method:"POST",headers:{"X-Token":TOKEN},body:JSON.stringify({ids:[...SEL],format:$("fmt").value})});
  const b=await r.blob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`seances_${$("fmt").value}.zip`;a.click();updSel()};
-$("sendsel").onclick=async()=>{if(!confirm(`Envoyer ${SEL.size} séance(s) vers Intervals.icu ?\nUne séance déjà reçue de Polar Flow peut créer un doublon.`))return;
+$("sendsel").onclick=async()=>{if(!await ask(`Envoyer ${SEL.size} séance(s) vers Intervals.icu ?\nUne séance déjà reçue de Polar Flow peut créer un doublon.`))return;
  let n=0,errs=[];for(const id of SEL){$("sendsel").textContent=`Envoi ${++n}/${SEL.size}…`;const r=await api("/api/upload",{method:"POST",body:JSON.stringify({session:id,target:"intervals"})});if(r.error)errs.push(`${id}: ${r.error}`)}
  $("sendsel").textContent="Envoyer à Intervals";alert(errs.length?"Erreurs :\n"+errs.join("\n"):"Envoyé.");loadSessions()};
-$("sendkom").onclick=async()=>{if(!confirm(`Envoyer ${SEL.size} séance(s) vers Komoot ?\n\nElles seront ajoutées à votre compte Komoot avec la visibilité par défaut de ce compte (réglage de Komoot). Une séance que Komoot connaît déjà n'est pas recréée.`))return;
+$("sendkom").onclick=async()=>{if(!await ask(`Envoyer ${SEL.size} séance(s) vers Komoot ?\n\nElles seront ajoutées à votre compte Komoot avec la visibilité par défaut de ce compte (réglage de Komoot). Une séance que Komoot connaît déjà n'est pas recréée.`))return;
  let n=0,errs=[],dups=0;for(const id of SEL){$("sendkom").textContent=`Envoi ${++n}/${SEL.size}…`;const r=await api("/api/upload",{method:"POST",body:JSON.stringify({session:id,target:"komoot"})});if(r.error)errs.push(`${id}: ${r.error}`);else if(r.created===false)dups++}
  $("sendkom").textContent="Envoyer à Komoot";alert((errs.length?"Erreurs :\n"+errs.join("\n")+"\n\n":"")+(dups?`${dups} séance(s) étaient déjà sur Komoot.\n\n`:"")+(errs.length?"":"Envoyé."));loadSessions()};
 
@@ -301,9 +351,9 @@ async function showDetail(id){CUR=id;document.querySelectorAll(".it").forEach(e=
   <div id="map" class="mapbox"></div><div id="charts"></div>`;
  drawMap($("map"),d.track);chart($("charts"),d.series,"hr","FRÉQUENCE CARDIAQUE","bpm","var(--hr)");chart($("charts"),d.series.map(r=>({...r,kmh:S(r.kmh)})),"kmh","VITESSE",US,"var(--cyan)");chart($("charts"),d.series.map(r=>({...r,alt:A(r.alt)})),"alt","ALTITUDE",UA,"var(--amber)");
  $("st1").onclick=()=>stravaSend(id);
- if($("up1"))$("up1").onclick=async()=>{if(!confirm("Envoyer cette séance vers Intervals.icu ?\nSi Polar Flow l'a déjà transmise, cela peut créer un doublon."))return;$("up1").disabled=true;$("up1").textContent="Envoi…";
+ if($("up1"))$("up1").onclick=async()=>{if(!await ask("Envoyer cette séance vers Intervals.icu ?\nSi Polar Flow l'a déjà transmise, cela peut créer un doublon."))return;$("up1").disabled=true;$("up1").textContent="Envoi…";
   const r=await api("/api/upload",{method:"POST",body:JSON.stringify({session:id,target:"intervals"})});$("up1").disabled=false;$("up1").textContent=r.error?"Réessayer":"✓ Envoyé";if(r.error)alert("Intervals.icu : "+r.error);else loadSessions()};
- if($("up2"))$("up2").onclick=async()=>{if(!confirm("Envoyer cette séance vers Komoot ?\n\nElle sera ajoutée à votre compte avec la visibilité par défaut de ce compte (réglage de Komoot). Si Komoot la connaît déjà, rien n'est créé."))return;$("up2").disabled=true;$("up2").textContent="Envoi…";
+ if($("up2"))$("up2").onclick=async()=>{if(!await ask("Envoyer cette séance vers Komoot ?\n\nElle sera ajoutée à votre compte avec la visibilité par défaut de ce compte (réglage de Komoot). Si Komoot la connaît déjà, rien n'est créé."))return;$("up2").disabled=true;$("up2").textContent="Envoi…";
   const r=await api("/api/upload",{method:"POST",body:JSON.stringify({session:id,target:"komoot"})});$("up2").disabled=false;$("up2").textContent=r.error?"Réessayer":"✓ Envoyé";
   if(r.error)alert("Komoot : "+r.error);else{alert((r.created===false?"Komoot avait déjà cette séance : rien n'a été créé.\n":"Séance envoyée à Komoot.\n")+"\nhttps://www.komoot.com/tour/"+r.tour_id);loadSessions()}}}
 function mx(lon){return(lon+180)/360}function my(lat){const r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2}
@@ -350,7 +400,15 @@ function drawMap(el,track,opts={}){const keep=l=>(l.pts&&l.pts.length)||(l.rings
  const lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI,lon=x=>x*360-180;
  const toLL=e=>{const r=svg.getBoundingClientRect(),n=2**z*256,px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height;return[lat((py+cy*n-H/2)/n),lon((px+cx*n-W/2)/n)]};
  function zoom(dz,px,py){const nz=Math.max(2,Math.min(18,z+dz));if(nz===z)return;const n=2**z*256,wx=cx+((px??W/2)-W/2)/n,wy=cy+((py??H/2)-H/2)/n;z=nz;const m=2**z*256;cx=wx-((px??W/2)-W/2)/m;cy=wy-((py??H/2)-H/2)/m;draw()}
- svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY<0?1:-1,(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)},{passive:false});
+ /* molette ou pavé tactile: un cran de molette = un niveau ; un pavé envoie des dizaines de petits mouvements par geste (plus
+    l'élan), qu'on additionne: un niveau au début du geste, puis un seul par grande distance parcourue */
+ let wacc=0,wt=0,wz=0,wfirst=true;
+ svg.addEventListener("wheel",e=>{e.preventDefault();let d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?300:1);
+  if(e.ctrlKey&&Math.abs(d)<40)d*=6;   // pincement sur le pavé: de très petites valeurs
+  if(!d||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;   // balayage horizontal: pas un zoom
+  const t=performance.now();if(t-wt>150||wacc*d<0){wacc=0;wfirst=true}wt=t;wacc+=d;
+  if(Math.abs(wacc)<(wfirst?30:200)||(!wfirst&&t-wz<200))return;
+  const r=svg.getBoundingClientRect();zoom(wacc<0?1:-1,(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);wacc=0;wfirst=false;wz=t},{passive:false});
  /* outils de l'éditeur (opts.pointer): onclick(lat,lon) = un clic ; onmove(lat,lon,départ) = aperçu en direct quand la souris bouge (départ = point où le bouton a été pressé, si on glisse) ;
     ondrag(départ,arrivée) = tracé par glisser-déposer (le fond de carte ne bouge pas pendant ce tracé) ; onpen/onpenmove = crayon */
  let drag=null,moved=0,pen=null,sd=null;const PT=()=>opts.pointer||{mode:"pan"};
@@ -384,63 +442,183 @@ const safeName=(s,end)=>{s=String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"")
 function shapeOf(track){if(!track||track.length<2)return null;const xs=track.map(p=>mx(p[1])),ys=track.map(p=>my(p[0])),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,k=100/(Math.max(w,h)||1),ox=(100-w*k)/2,oy=(100-h*k)/2,st=Math.max(1,Math.floor(track.length/48));
  return track.filter((_,i)=>i%st===0).map(p=>[+(ox+(mx(p[1])-x0)*k).toFixed(1),+(oy+(my(p[0])-y0)*k).toFixed(1)])}
 /* ---- Parcours: une seule liste (compteur + Komoot + GPX), un parcours = une ligne ---- */
-let LIB=[],LSEL=new Set(),LCUR=null,LS={k:"date",dir:-1},LF={src:"all",q:"",kmMin:"",kmMax:"",dMin:"",dMax:""},LCOV={},LINFO={};
+let LIB=[],LSEL=new Set(),LCUR=null,LS={k:"date",dir:-1},LF={src:"all",q:"",kmMin:"",kmMax:"",dMin:"",dMax:"",hMin:"",hMax:""},LCOV={},LINFO={};
 const SRCN={compteur:"Compteur",komoot:"Komoot",gpx:"GPX"};
 /* dates comme sur Komoot: « créé » = la date affichée par Komoot ; « modifié » = dernière modification sur Komoot */
-function libDates(x){const c=(x.created||"").slice(0,10),m=(x.changed||"").slice(0,10);if(!c&&!m)return"";
- const tip=[c?"Créé le "+frd(c):"",m?"Modifié sur Komoot le "+frd(m):""].filter(Boolean).join(" · ");
- return` · <span class="mut" title="${esc(tip)}">${c?"créé "+frd(c):""}${m&&m!==c?" · modifié "+frd(m):""}</span>`}
 /* d'où vient la trace: le programme ne contacte Komoot que si vous êtes connecté ; le numéro Komoot d'un parcours du compteur est écrit dans le compteur par FlowSync */
 function originOf(x){
+ if(x.deleted&&x.on_device)return`Komoot n° ${x.komoot_id} : ce parcours n'est plus dans votre compte Komoot. Il reste sur le compteur tant que vous ne le supprimez pas.`;
  if(x.on_device){if(!x.komoot_id)return"Compteur seul : aucun numéro Komoot dans ce parcours (il a été ajouté autrement).";
   return x.file?`Komoot n° ${x.komoot_id} : numéro noté dans le parcours par FlowSync, et GPX Komoot « ${x.file} » présent dans le dossier « komoot » de vos données.`
    :`Komoot n° ${x.komoot_id} : numéro noté dans le parcours du compteur par FlowSync. Aucune trace Komoot sur ce PC : le programme n'a pas interrogé Komoot, la trace affichée est celle du compteur.`}
- if(x.source==="gpx")return`Fichier GPX « ${x.file} » du dossier « komoot » de vos données (pas de numéro Komoot reconnu dans son nom).`;
+ if(x.source==="gpx")return x.komoot_id?`Fichier GPX « ${x.file} » du dossier « komoot » de vos données (n° Komoot ${x.komoot_id}, absent des listes cochées).`:`Fichier GPX « ${x.file} » du dossier « komoot » de vos données (pas de numéro Komoot reconnu dans son nom).`;
  return x.file?`Komoot n° ${x.komoot_id} : trace téléchargée, fichier « ${x.file} » dans le dossier « komoot » de vos données.`:`Liste de votre compte Komoot (n° ${x.komoot_id}) : trace pas encore téléchargée.`}
-async function listRoutes(){$("rlist").innerHTML='<div class="mut" style="padding:18px">Lecture…</div>';
- const r=await api("/api/library");if(r.error){$("rlist").innerHTML=`<div class="err" style="padding:18px">${esc(r.error)}</div>`;return}
- LIB=r.items;LINFO=r;LSEL=new Set([...LSEL].filter(id=>LIB.some(x=>x.id===id)));renderLib();libCoverage()}
+/* la liste arrive tout de suite ; tant que des traces restent à lire (« partial »), elle est redemandée et se complète */
+let LLOAD=null,LFOLLOW=null,PHELD=false;
+const libWaiting=()=>`<div class="mut" style="padding:18px">${SPIN}<span>Lecture des parcours…</span></div>`;
+async function listRoutes(){if(!LIB.length)$("rlist").innerHTML=libWaiting();
+ const r=await api("/api/library");if(r.error){libFail(r.error);return}
+ libSet(r);if(!r.partial){libCoverage();return}
+ await(LFOLLOW=LFOLLOW||libFollow().finally(()=>LFOLLOW=null))}
+function libFail(text){LLOAD=null;$("rlist").innerHTML=`<div class="err" style="padding:18px">${esc(text)}</div>`}
+function libSet(r){LIB=r.items;LINFO=r;LLOAD=r.partial?r.progress:null;
+ if(!r.partial)LSEL=new Set([...LSEL].filter(id=>LIB.some(x=>x.id===id)));renderLib()}
+async function libFollow(){try{while(LLOAD&&!QUITTING){await pause(700);
+  const r=await api("/api/library");
+  for(let t=0;PHELD&&t<30;t++)await pause(100);   // pas de réaffichage pendant un clic ou un curseur qu'on tire
+  if(r.error){libFail(r.error);return}
+  if(!LLOAD)return;libSet(r)}
+ libCoverage()}catch(e){if(!QUITTING)libFail(String(e.message||e))}}
+document.addEventListener("pointerdown",()=>PHELD=true,true);["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>PHELD=false,true));
 async function libCoverage(){if(!PROFILE||!PROFILE.map||!LIB.length)return;
  const c=await api("/api/map/coverage",{method:"POST",body:JSON.stringify({map:PROFILE.map,sources:{items:LIB.map(x=>x.id)}})}).catch(()=>null);
  if(c&&c.routes){LCOV=c.routes;renderLib()}}
 const libStatusRank=x=>x.on_device?(x.status==="diff"?1:x.status==="sync"?3:2):0;
-function libFiltered(){const q=plain(LF.q),n=v=>v===""?null:+v;
+function libFiltered(){const q=plain(LF.q);
+ const val=x=>LS.k==="date"?x.modified:LS.k==="dplus"?x.dplus:LS.k==="dur"?x.duration:x.km;
+ const out=(v,lo,hi)=>(lo!=null||hi!=null)&&(v==null||(lo!=null&&v<lo)||(hi!=null&&v>hi));   // valeur inconnue: écartée dès qu'on filtre dessus
  return LIB.filter(x=>{if(q&&!plain(x.name).includes(q))return false;
   if(LF.src==="device"&&!x.on_device)return false;if(LF.src==="komoot"&&!(x.komoot_id||x.source==="komoot"))return false;if(LF.src==="gpx"&&x.source!=="gpx")return false;
   if(LF.src==="write"&&!(LSEL.has(x.id)&&!x.on_device))return false;
-  if(n(LF.kmMin)!=null&&D(x.km)<n(LF.kmMin))return false;if(n(LF.kmMax)!=null&&D(x.km)>n(LF.kmMax))return false;
-  if(n(LF.dMin)!=null&&(x.dplus==null||A(x.dplus)<n(LF.dMin)))return false;if(n(LF.dMax)!=null&&(x.dplus==null||A(x.dplus)>n(LF.dMax)))return false;return true})
-  .sort((a,b)=>{let r=LS.k==="name"?a.name.localeCompare(b.name,"fr"):LS.k==="date"?(a.modified||"").localeCompare(b.modified||""):LS.k==="dplus"?(a.dplus??-1)-(b.dplus??-1):a.km-b.km;
-   if(LS.k==="name"?LS.dir<0:false)r=-r;return LS.k==="name"?r:r*LS.dir})}
-function libBadges(x){const b=[],cv=LCOV[x.id];
- if(x.on_device)b.push('<span class="bg">sur le compteur</span>');else b.push(LSEL.has(x.id)?'<span class="bg w">à écrire</span>':'<span class="bg">pas sur le compteur</span>');
- if(x.status==="sync")b.push('<span class="bg s">synchronisé</span>');else if(x.status==="diff")b.push('<span class="bg x">non synchronisé</span>');
- else if(x.on_device&&x.komoot_id&&!x.file)b.push('<span class="bg u" title="Le GPX Komoot n\'est pas téléchargé : la trace n\'a pas été comparée">synchro non vérifiée</span>');
- if(cv&&cv.km_outside>1)b.push(`<span class="bg o">hors carte${cv.km_outside<cv.km_total*.99?" "+kmTxt(cv.km_outside):""}</span>`);return b.join(" ")}
-function renderLib(){
+  return!LRG.some(r=>out(r.val(x),r.num(LF[r.lo]),r.num(LF[r.hi])))})
+  .sort((a,b)=>{if(LS.k==="name")return a.name.localeCompare(b.name,"fr")*LS.dir;
+   const va=val(a),vb=val(b),na=va==null||va==="",nb=vb==null||vb==="";if(na||nb)return na-nb;   // sans valeur: toujours à la fin
+   return(LS.k==="date"?va.localeCompare(vb):va-vb)*LS.dir})}
+/* filtres par intervalle: curseurs doubles et champs numériques (vide = pas de limite) ; la durée se saisit en heures:minutes.
+   Les curseurs avancent par crans de même largeur: crans fins là où se trouvent la plupart des parcours, repères ronds de plus en plus espacés ailleurs */
+const numOf=s=>{const v=parseFloat(String(s).replace(",","."));return isNaN(v)?null:v};
+const hoursOf=s=>{const t=String(s).trim().toLowerCase(),m=t.match(/^(\d+)\s*[h:]\s*(\d{1,2})?$/);return m?+m[1]+(+m[2]||0)/60:numOf(t)};
+const hhmm=h=>{const m=Math.round(h*60);return`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`};
+const LRG=[{id:"lkm",lo:"kmMin",hi:"kmMax",label:()=>`Distance (${UD})`,val:x=>x.km==null?null:D(x.km),fine:()=>5,round:10,num:numOf,txt:v=>String(v),unit:()=>UD,
+  marks:()=>IMP?[5,15,30,45,60,80,100,125,150,200,250,300,400,500,750,1000,1500]:[10,25,50,75,100,125,150,175,200,250,300,400,500,600,800,1000,1500,2000]},
+ {id:"ld",lo:"dMin",hi:"dMax",label:()=>`Dénivelé positif (${UA})`,val:x=>x.dplus==null?null:A(x.dplus),fine:()=>IMP?200:50,round:100,num:numOf,txt:v=>String(v),unit:()=>UA,pre:"D+ ",
+  marks:()=>IMP?[500,1000,2000,3000,4000,5000,6000,8000,10000,15000,20000,30000,50000,75000,100000]:[100,250,500,750,1000,1250,1500,1750,2000,2500,3000,4000,5000,6000,8000,10000,15000,20000,30000]},
+ {id:"lh",lo:"hMin",hi:"hMax",label:()=>"Durée estimée (h:min)",val:x=>x.duration?x.duration/3600:null,fine:()=>.25,round:1,num:hoursOf,txt:hhmm,unit:()=>"h",tip:"Durée connue seulement pour les parcours Komoot",
+  marks:()=>[.5,1,2,3,4,5,6,8,10,12,16,20,24,36,48,72,96]}];
+/* crans d'un curseur: tous les multiples du pas fin entre le 5e et le 90e centile des parcours (pas doublé s'il y en aurait plus de 30),
+   les repères en dehors, puis 0 et la plus grande valeur arrondie */
+function notches(r){const v=LIB.map(r.val).filter(x=>x>0).sort((a,b)=>a-b),top=Math.ceil((v[v.length-1]||0)/r.round)*r.round||r.round*10;
+ const q=p=>v[Math.floor(p*(v.length-1))],lo=v.length?q(.05):0,hi=v.length?q(.9):top;
+ let step=r.fine();while((hi-lo)/step>30)step*=2;
+ const from=Math.floor(lo/step)*step,to=Math.ceil(hi/step)*step,set=new Set([0,top]);
+ for(let x=from;x<=to&&x<top;x+=step)set.add(x);
+ r.marks().forEach(m=>{if(m<top&&(m<from||m>to))set.add(m)});
+ return[...set].sort((a,b)=>a-b)}
+/* place d'une valeur sur le curseur, en crans (à virgule si elle tombe entre deux) */
+function notchAt(N,v){const last=N.length-1;if(v<=N[0])return 0;if(v>=N[last])return last;let i=1;while(N[i]<v)i++;return i-1+(v-N[i-1])/(N[i]-N[i-1])}
+const durTxt=s=>{const m=Math.round(s/60);return m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`:`${m} min`};
+function libIcons(x){const b=[],cv=LCOV[x.id],i=(cls,svg,t)=>b.push(`<span class="${cls}" title="${esc(t)}">${svg}</span>`);
+ if(cv&&cv.km_outside>1)i("wn",LI.off,"Hors de la carte du compteur"+(cv.km_outside<cv.km_total*.99?" : "+kmTxt(cv.km_outside):""));
+ if(x.on_device)i("",LI.device,"Sur le compteur");else if(LSEL.has(x.id))i("go",LI.send,"Coché : à envoyer au compteur");
+ if(x.pending&&x.on_device)i("",SPIN,"Comparaison avec la trace Komoot en cours");
+ if(x.stale)i("bad",LI.diff,"Modifié sur Komoot : la nouvelle trace n'est pas encore téléchargée");
+ else if(x.status==="sync")i("ok",LI.ok,"Synchronisé : même trace que sur Komoot");else if(x.status==="diff")i("bad",LI.diff,"Différent de Komoot : cochez puis envoyez au compteur");
+ else if(x.on_device&&x.komoot_id&&!x.file&&!x.deleted)i("",LI.unk,"Le GPX Komoot n'est pas téléchargé : la trace n'a pas été comparée");
+ return b.join("")}
+const LSORT=[["date","Date"],["km",UD],["dplus","D+"],["dur","Durée"],["name","Nom"]],LSRC=[["all","Tous"],["device","Compteur"],["komoot","Komoot"],["gpx","GPX"],["write","À écrire"]];
+let LMSG=null,LPROG=null,KBUSY=false,LRGSIG="",LRGN=null,LRAF=0;
+function libActive(){const a=[];if(LF.src!=="all")a.push([["src"],LSRC.find(s=>s[0]===LF.src)[1]]);
+ LRG.forEach(r=>{if(LF[r.lo]!==""||LF[r.hi]!=="")a.push([[r.lo,r.hi],`${r.pre||""}${LF[r.lo]||r.txt(0)} – ${LF[r.hi]||"∞"} ${r.unit()}`])});return a}
+function libClear(keys){keys.forEach(k=>LF[k]=k==="src"?"all":"");renderLib()}
+function libSummary(shown){const fav=LIB.filter(x=>x.on_device).length,add=LIB.filter(x=>LSEL.has(x.id)&&!x.on_device).length,act=libActive();
+ const k=(LINFO.komoot||{}).connected,tip="Le compteur garde 20 favoris au plus. Un parcours ajouté n'apparaît qu'après un redémarrage du compteur, et FlowSync l'effacerait à sa prochaine synchro.";
+ const tips={date:"Date de dernière modification (Komoot, sinon compteur ou fichier)",km:"Distance",dplus:"Dénivelé positif",dur:"Durée estimée par Komoot",name:"Nom"};
+ $("lsum").innerHTML=`<span class="sorts">${LSORT.map(([key,l])=>`<button class="sb ${LS.k===key?"on":""}" data-k="${key}" title="${tips[key]}"><span>${l}</span>${LS.k===key?`<i>${LS.dir<0?"↓":"↑"}</i>`:""}</button>`).join("")}</span>`
+  +act.map((f,i)=>`<button class="chip on" data-f="${i}" title="Retirer ce filtre">${f[1]} ✕</button>`).join("")
+  +(LPROG?`<span>${SPIN}<span id="lprog">${LPROG}</span></span>`:"")
+  +(LMSG?`<span class="ok">${LMSG.count} itinéraires Komoot</span>${LMSG.removed?`<span class="warn">${LMSG.removed} supprimé${LMSG.removed>1?"s":""} de Komoot</span>`:""}${LMSG.got?`<span class="ok">${LMSG.got} trace${LMSG.got>1?"s":""} téléchargée${LMSG.got>1?"s":""}</span>`:""}${LMSG.failed?`<span class="warn">${LMSG.failed} trace${LMSG.failed>1?"s":""} non récupérée${LMSG.failed>1?"s":""}</span>`:""}${LMSG.left?`<span class="warn">reste ${LMSG.left} : actualisez à nouveau</span>`:""}`:"")
+  +`<span style="margin-left:auto">${shown} parcours</span>`
+  +(LLOAD?`<span class="lload">${SPIN}<span>${LLOAD.total?`Lecture des traces… ${LLOAD.done} / ${LLOAD.total}`:"Lecture des traces…"}</span><span class="lbar"><i style="width:${LLOAD.total?Math.round(100*LLOAD.done/LLOAD.total):0}%"></i></span></span>`:"");
+ $("lsum").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>libClear(act[+b.dataset.f][0]));
+ $("lsum").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(LS.k===b.dataset.k)LS.dir*=-1;else{LS.k=b.dataset.k;LS.dir=LS.k==="name"?1:-1}renderLib()});
+ $("lfdot").classList.toggle("hid",!act.length);
+ const f=$("favs");f.className=(fav||k?"":"hid")+(fav+add>=18?" warn":"");
+ f.innerHTML=`<span>${fav} / 20 parcours sur le compteur</span>${add?`<span class="go">+${add}</span>`:""}<span class="hint" title="${esc(tip)}">${LI.info}</span>`;
+ $("rkom").title=k?"Komoot : choisir les listes et actualiser":"Komoot : connectez-vous dans l'onglet Connexions"}
+function libPanel(){
  const cnt={all:LIB.length,device:LIB.filter(x=>x.on_device).length,komoot:LIB.filter(x=>x.komoot_id||x.source==="komoot").length,gpx:LIB.filter(x=>x.source==="gpx").length,write:LIB.filter(x=>LSEL.has(x.id)&&!x.on_device).length};
- const chips=[["all","Tous"],["device","Compteur"],["komoot","Komoot"],["gpx","GPX"],["write","À écrire"]];
- $("lchips").innerHTML=chips.map(([k,l])=>`<button class="chip ${LF.src===k?"on":""}" data-s="${k}">${l} ${cnt[k]}</button>`).join("")+`<span class="mut" style="margin-left:auto;font-size:12.5px">${cnt.device} / 20 favoris</span>`;
- const sk=[["date","Date"],["km","Distance"],["dplus","Dénivelé +"],["name","Nom"]];
- $("lsort").innerHTML=`<span class="mut" style="font-size:12.5px">Trier par</span>`+sk.map(([k,l])=>`<button class="chip ${LS.k===k?"on":""}" data-k="${k}">${l}${LS.k===k?(LS.dir<0?" ↓":" ↑"):""}</button>`).join("")
-  +`<span class="mut rg" style="margin-left:auto;font-size:12px">${UD} <input id="lkmin" value="${esc(LF.kmMin)}" placeholder="min" size="3"> – <input id="lkmax" value="${esc(LF.kmMax)}" placeholder="max" size="3"> · D+ <input id="ldmin" value="${esc(LF.dMin)}" placeholder="min" size="4"> – <input id="ldmax" value="${esc(LF.dMax)}" placeholder="max" size="4"></span>`;
+ $("lchips").innerHTML=LSRC.map(([k,l])=>`<button class="chip ${LF.src===k?"on":""}" data-s="${k}">${l} ${cnt[k]}</button>`).join("");
+ $("lchips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{LF.src=b.dataset.s;renderLib()});
+ libRanges()}
+/* les curseurs ne sont reconstruits que si les crans changent: les refaire pendant qu'on les tire interromprait le geste */
+function libRanges(){let all=LRG.map(notches);
+ /* un curseur tenu ou un champ en cours de saisie: les crans ne changent pas sous la main (la liste peut encore se remplir) */
+ const el=document.activeElement,busy=LRGSIG&&((PHELD&&el&&el.type==="range")||(el&&el.type!=="range"&&$("lranges").contains(el)));
+ if(busy)all=LRGN;LRGN=all;const sig=JSON.stringify(all)+UD+UA;
+ if(sig!==LRGSIG){LRGSIG=sig;
+  $("lranges").innerHTML=LRG.map((r,i)=>{const N=all[i],last=N.length-1,at=[...new Set([0,.25,.5,.75,1].map(f=>Math.round(f*last)))];
+   const range=(end,label)=>`<input type="range" id="${r.id}${end}" min="0" max="${last}" step="1" aria-label="${label}">`;
+   return`<div class="row rg" title="${r.tip||""}"><div class="lab">${r.label()}</div><input id="${r.id}min" placeholder="min" aria-label="min"> – <input id="${r.id}max" placeholder="max" aria-label="max"></div>
+   <div title="Crans resserrés là où sont la plupart de vos parcours ; saisissez une valeur pour un réglage exact"><div class="dual"><div class="trk"><i id="${r.id}fill"></i></div>${range("a","min")}${range("b","max")}</div>
+   <div class="marks num">${at.map(k=>`<span style="left:${100*k/last}%">${r.txt(N[k])}</span>`).join("")}</div></div>`}).join("");
+  LRG.forEach((r,i)=>{const N=all[i],last=N.length-1;
+   /* seul le bout déplacé change: une valeur saisie à l'autre bout, entre deux crans, est conservée */
+   const move=(el,low)=>{let v=N[+el.value];const other=r.num(LF[low?r.hi:r.lo]);
+    if(other!=null&&(low?v>other:v<other)){v=other;el.value=Math.round(notchAt(N,v))}
+    LF[low?r.lo:r.hi]=(low?v>0:v<N[last])?r.txt(v):"";libSoon()};
+   $(r.id+"a").oninput=e=>move(e.target,true);$(r.id+"b").oninput=e=>move(e.target,false);
+   [["min",r.lo],["max",r.hi]].forEach(([end,key])=>$(r.id+end).onchange=e=>{const v=r.num(e.target.value);LF[key]=v==null||v<0?"":r.txt(v);e.target.value=LF[key];renderLib()})})}
+ LRG.forEach((r,i)=>{const N=all[i],last=N.length-1,lo=notchAt(N,r.num(LF[r.lo])??0),hi=notchAt(N,r.num(LF[r.hi])??N[last]),a=$(r.id+"a"),b=$(r.id+"b");
+  a.value=Math.round(lo);b.value=Math.round(hi);a.style.zIndex=lo>last/2?3:1;b.style.zIndex=2;   // curseurs superposés: celui qui peut encore bouger reste devant
+  [a,b].forEach(e=>e.setAttribute("aria-valuetext",`${r.txt(N[+e.value])} ${r.unit()}`));
+  $(r.id+"fill").style.left=100*lo/last+"%";$(r.id+"fill").style.right=100-100*Math.max(lo,hi)/last+"%";
+  [["min",r.lo],["max",r.hi]].forEach(([end,key])=>{const e=$(r.id+end);if(e!==document.activeElement)e.value=LF[key]})})}
+function libSoon(){if(!LRAF)LRAF=requestAnimationFrame(()=>{LRAF=0;renderLib()})}
+/* menu Komoot: les listes à afficher (cases) et un seul bouton qui fait tout */
+function komMenu(open){const m=$("kmenu");m.classList.toggle("hid",!open);if(!open)return;libPop(false);
+ const kinds=LINFO.komoot_kinds||["planned"],when=LINFO.komoot_fetched?`Komoot : liste du ${LINFO.komoot_fetched.slice(0,16)}`:"Komoot : liste non chargée";
+ const box=(k,l)=>`<label><input type="checkbox" data-k="${k}" ${kinds.includes(k)?"checked":""}> <span>${l}</span></label>`;
+ m.innerHTML=`<div class="lab">${when}</div>${box("planned","Itinéraires planifiés")}${box("recorded","Sorties enregistrées")}
+  <button class="p" id="kgo" title="Relit les listes cochées et télécharge les traces nouvelles ou modifiées (60 par clic au plus)">Actualiser</button><button data-a="account">Compte Komoot…</button>`;
+ const picked=()=>[...m.querySelectorAll("[data-k]:checked")].map(c=>c.dataset.k);
+ m.querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>{$("kgo").disabled=!picked().length});
+ $("kgo").onclick=()=>{const k=picked();komMenu(false);LINFO.komoot_kinds=k;komRefresh(k)};
+ m.querySelector("[data-a=account]").onclick=()=>{komMenu(false);document.querySelector('.nav[data-t="connect"]').click()}}
+function libPop(open){$("lpop").classList.toggle("hid",!open);if(open){$("kmenu").classList.add("hid");libPanel()}}
+function renderLib(){
+ document.documentElement.style.setProperty("--sd",`-${Math.round(performance.now()%800)}ms`);   // les roues réaffichées reprennent où elles en étaient
  const rows=libFiltered();
- $("rlist").innerHTML=rows.length?rows.map(x=>`<div class="it ${x.id===LCUR?"on":""}" data-id="${esc(x.id)}"><input type="checkbox" class="rcb" data-id="${esc(x.id)}" ${LSEL.has(x.id)?"checked":""}>${thumb(shapeOf(x.track))}
-  <div><div class="d num">${esc(x.name)}</div><div class="s" title="${esc(originOf(x))}">${SRCN[x.on_device&&(x.komoot_id||x.source==="komoot")?"komoot":x.source]||x.source}${x.on_device&&x.komoot_id?" + compteur":""} · <span class="num" style="font-size:16px;color:var(--ink)">${D(x.km)}</span> ${UD}${x.dplus!=null?` · ↗ ${A(x.dplus)} ${UA}`:""}${libDates(x)}</div><div class="bds">${libBadges(x)}</div></div></div>`).join(""):'<div class="mut" style="padding:18px">Aucun parcours.</div>';
+ libSummary(rows.length);if(!$("lpop").classList.contains("hid"))libPanel();
+ $("rlist").innerHTML=rows.length?rows.map(x=>{const dt=(x.modified||x.created||"").slice(0,10),tip=[x.created?"Créé le "+frd(x.created.slice(0,10)):"",x.changed?"Modifié sur Komoot le "+frd(x.changed.slice(0,10)):""].filter(Boolean).join(" · ");
+  return`<div class="it ${x.id===LCUR?"on":""}" data-id="${esc(x.id)}"><input type="checkbox" class="rcb" data-id="${esc(x.id)}" ${LSEL.has(x.id)?"checked":""}>${x.pending&&!x.track.length?`<div class="thumb wait" title="Lecture de la trace en cours">${SPIN}</div>`:thumb(shapeOf(x.track))}
+  <div title="${esc(originOf(x))}"><div class="d num">${esc(x.name)}</div><div class="s">${x.deleted?'<span class="bg o">supprimé de Komoot</span> ':""}${x.recorded?'<span class="bg" title="Sortie enregistrée sur Komoot">sortie</span> ':""}<span class="num" style="font-size:16px;color:var(--ink)">${D(x.km)}</span> ${UD}${x.dplus!=null?` · ↗ ${A(x.dplus)} ${UA}`:""}${x.duration?` · <span title="Durée estimée par Komoot">${durTxt(x.duration)}</span>`:""}${dt?` · <span title="${esc(tip)}">${frd(dt)}</span>`:""}</div></div><div class="sti">${libIcons(x)}</div></div>`}).join("")
+  :LLOAD&&!LIB.length?libWaiting():`<div class="mut" style="padding:18px">${LIB.length?"Aucun parcours ne correspond aux filtres.":"Aucun parcours. Branchez le compteur, connectez Komoot ou déposez un fichier GPX ici."}</div>`;
  document.querySelectorAll("#rlist .it").forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains("rcb"))return;showLib(e.dataset.id)});
  document.querySelectorAll("#rlist .rcb").forEach(c=>c.onchange=()=>{c.checked?LSEL.add(c.dataset.id):LSEL.delete(c.dataset.id);renderLib()});
- document.querySelectorAll("#lchips .chip").forEach(b=>b.onclick=()=>{LF.src=b.dataset.s;renderLib()});
- document.querySelectorAll("#lsort .chip").forEach(b=>b.onclick=()=>{if(LS.k===b.dataset.k)LS.dir*=-1;else{LS.k=b.dataset.k;LS.dir=b.dataset.k==="name"?1:-1}renderLib()});
- document.querySelectorAll("#lsort .chip").forEach(b=>b.title=b.dataset.k==="date"?"Comme Komoot : dernière modification en haut (sans Komoot : date du parcours sur le compteur ou du fichier GPX)":"");
- [["lkmin","kmMin"],["lkmax","kmMax"],["ldmin","dMin"],["ldmax","dMax"]].forEach(([id,k])=>$(id).onchange=()=>{LF[k]=$(id).value.trim();renderLib()});
  libFooter()}
-function libFooter(){const sel=LIB.filter(x=>LSEL.has(x.id)),w=sel.filter(x=>!x.on_device),u=sel.filter(x=>x.on_device&&x.status==="diff"&&x.file),d=sel.filter(x=>x.on_device),fav=LIB.filter(x=>x.on_device).length;
- const k=(LINFO.komoot||{}).connected;
- $("lfoot").innerHTML=`<span class="mut" style="flex:1;font-size:12.5px"><b style="color:var(--ink)">${w.length} à écrire</b> · ${fav+w.length} / 20 favoris${k?(LINFO.komoot_fetched?` · Komoot : liste du ${esc(LINFO.komoot_fetched.slice(0,16))}`:" · Komoot : liste non chargée"):""}</span>
-  <button class="p" id="lwrite" ${w.length?"":"disabled"}>Écrire (${w.length})</button>${u.length?`<button id="lupd">Mettre à jour (${u.length})</button>`:""}<button id="ldel" ${d.length?"":"disabled"}>Supprimer (${d.length})</button><button id="lmap" title="Fabriquer une carte qui couvre ces parcours">Préparer la carte…</button>`;
- $("lwrite").onclick=()=>libWrite(w);$("ldel").onclick=()=>libDelete(d);$("lmap").onclick=()=>{MAPOPT.items=sel.map(x=>x.id);MAPOPT.gpx=[];MAPOPT.dev=!sel.length;MAPOPT.home=false;document.querySelector('.nav[data-t="device"]').click();mapDraw();setTimeout(()=>{$("mapfab").scrollIntoView({behavior:"smooth"});mapPlan()},300)};
- if($("lupd"))$("lupd").onclick=()=>libUpdate(u)}
-$("lq").oninput=e=>{LF.q=e.target.value;const p=e.target.selectionStart;renderLib();$("lq").focus();$("lq").setSelectionRange(p,p)};
+const libToSend=sel=>sel.filter(x=>!x.on_device||x.stale||(x.status==="diff"&&x.file));
+function libFooter(){const sel=LIB.filter(x=>LSEL.has(x.id)),n=libToSend(sel).length,d=sel.filter(x=>x.on_device);
+ $("lfoot").classList.toggle("hid",!sel.length);if(!sel.length){$("lfoot").innerHTML="";return}
+ $("lfoot").innerHTML=`<span class="mut" style="flex:1;font-size:13px;white-space:nowrap">${sel.length} coché${sel.length>1?"s":""}</span>
+  <button class="p" id="lsend" ${LLOAD?'disabled title="Disponible quand la lecture des traces est terminée"':n?"":'disabled title="Ces parcours sont déjà à jour sur le compteur"'}>Envoyer au compteur (${n})</button><button id="lmap" title="Fabriquer une carte qui couvre ces parcours">Carte…</button>${d.length?`<button id="ldel" class="ibtn hint" style="cursor:pointer" title="Supprimer du compteur (${d.length})" aria-label="Supprimer du compteur">${LI.trash}</button>`:""}<button id="lnone" class="ibtn hint" style="cursor:pointer" title="Tout décocher" aria-label="Tout décocher">${LI.close}</button>`;
+ $("lsend").onclick=()=>libSend(sel);if($("ldel"))$("ldel").onclick=()=>libDelete(d);$("lnone").onclick=()=>{LSEL=new Set();renderLib()};
+ $("lmap").onclick=()=>{MAPOPT.items=sel.map(x=>x.id);MAPOPT.gpx=[];MAPOPT.dev=false;MAPOPT.home=false;document.querySelector('.nav[data-t="device"]').click();mapDraw();setTimeout(()=>{$("mapfab").scrollIntoView({behavior:"smooth"});mapPlan()},300)}}
+/* un seul envoi: les nouveaux parcours sont écrits, ceux dont la trace Komoot a changé sont remplacés */
+async function libSend(sel){const ids=new Set(sel.map(x=>x.id));
+ const need=sel.filter(x=>x.komoot_id&&(x.stale||(!x.on_device&&!x.file)));
+ if(need.length){if(!await libDownload(need.map(x=>x.komoot_id)))return;await listRoutes()}
+ const now=LIB.filter(x=>ids.has(x.id)),w=now.filter(x=>!x.on_device),u=now.filter(x=>x.on_device&&x.status==="diff"&&x.file),fav=LIB.filter(x=>x.on_device).length;
+ if(!w.length&&!u.length){alert("Rien à envoyer : ces parcours sont déjà à jour sur le compteur.");return}
+ if(fav+w.length>20){alert(`Le compteur garde 20 favoris au plus : il y en a déjà ${fav}, vous en ajoutez ${w.length}. Supprimez-en d'abord.`);return}
+ const list=a=>a.map(x=>"• "+x.name),msg=[tr("Envoyer au compteur ?")];
+ if(w.length)msg.push("",tr("Nouveaux parcours :"),...list(w));
+ if(u.length)msg.push("",tr("Remplacés par la trace Komoot (nom et favori conservés, ancien fichier copié sur ce PC) :"),...list(u));
+ msg.push("",tr("Tracé standard (comme FlowSync). Redémarrez le compteur ensuite."));
+ if(!await ask(msg.join("\n")))return;
+ const errs=[];let n=0,ok=true,done=0;const total=w.length+u.length;
+ for(const x of [...u,...w]){libBusy(`Envoi au compteur ${++n} / ${total} : ${esc(x.name)}…`);
+  if(!x.file){errs.push(`${x.name}: GPX absent`);continue}
+  const r=x.on_device?await api("/api/update-route",{method:"POST",body:JSON.stringify({slot:x.slot,file:x.file,hd:false})}):await api("/api/put-route",{method:"POST",body:JSON.stringify({file:x.file,name:safeName(x.name,true),hd:false})});
+  if(r.error)errs.push(`${x.name}: ${r.error}`);else{done++;ok=ok&&r.verified}}
+ LSEL=new Set();await listRoutes();if(LCUR&&LIB.some(x=>x.id===LCUR))showLib(LCUR);
+ alert([tr(`${done} parcours envoyés au compteur.`),ok?"":tr("Relecture différente pour certains."),errs.length?"\n"+tr("Erreurs :")+"\n"+errs.join("\n"):"","",tr("Éteignez puis rallumez le compteur pour les voir.")].filter((l,i)=>l||i===3).join("\n"))}
+function libBusy(html){$("lsum").innerHTML=`<span>${SPIN}${html}</span>`}
+$("lq").oninput=e=>{LF.q=e.target.value;renderLib()};
+$("lfbtn").onclick=e=>{e.stopPropagation();libPop($("lpop").classList.contains("hid"))};
+$("lclose").onclick=()=>libPop(false);$("lreset").onclick=()=>{LF.src="all";LRG.forEach(r=>LF[r.lo]=LF[r.hi]="");LS.k="date";LS.dir=-1;LRGSIG="";renderLib()};
+$("lpop").onclick=$("kmenu").onclick=e=>e.stopPropagation();
+let PDOWN=null;document.addEventListener("pointerdown",e=>PDOWN=e.target,true);   // un curseur tiré puis relâché hors du panneau ne le ferme pas
+document.addEventListener("click",()=>{if(PDOWN&&PDOWN.isConnected&&$("lpop").contains(PDOWN))return;libPop(false);komMenu(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"){libPop(false);komMenu(false)}});
 
 async function showLib(id){try{await showLib0(id)}catch(e){$("rdetail").innerHTML=`<span class="err">Impossible d'afficher ce parcours : ${esc((e&&e.message)||e)}</span> <button id="rretry">Réessayer</button>`;if($("rretry"))$("rretry").onclick=()=>showLib(id);throw e}}
 async function showLib0(id){LCUR=id;document.querySelectorAll("#rlist .it").forEach(e=>e.classList.toggle("on",e.dataset.id===id));
@@ -451,86 +629,87 @@ async function showLib0(id){LCUR=id;document.querySelectorAll("#rlist .it").forE
  if(d.need_download){$("rdetail").innerHTML=`<span class="mut">Téléchargement du GPX de « ${esc(x.name)} » depuis Komoot…</span>`;
   const r=await api("/api/komoot/fetch",{method:"POST",body:JSON.stringify({id:x.komoot_id,name:x.name,date:x.date||""})});
   if(r.error){$("rdetail").innerHTML=`<span class="err">${esc(r.error)}</span>`;return}showImportPreview(r,false);listRoutes();return}
- const sync=x.status==="sync"?`<div class="banner" style="border-left-color:var(--ok)"><span><b>Synchronisé</b> : la trace du compteur correspond à celle de Komoot (écart moyen ${A(x.mean_m)} ${UA}, longueur à ${x.km_diff_pct} % près).</span></div>`
+ const old=x.stale?`<div class="banner"><span><b>Modifié sur Komoot</b> : la trace téléchargée est plus ancienne que votre dernière modification.</span><button class="p" id="dold">Télécharger la nouvelle trace</button></div>`:"";
+ const sync=x.deleted?`<div class="banner"><span><b>Supprimé de Komoot</b> : ce parcours est toujours sur le compteur. Le bouton « Supprimer » l'en retire.</span></div>`:x.stale?old:x.status==="sync"?`<div class="banner" style="border-left-color:var(--ok)"><span><b>Synchronisé</b> : la trace du compteur correspond à celle de Komoot (écart moyen ${A(x.mean_m)} ${UA}, longueur à ${x.km_diff_pct} % près).</span></div>`
   :x.status==="diff"?`<div class="banner"><span><b>Non synchronisé</b> : la trace Komoot est différente de celle du compteur (écart moyen ${A(x.mean_m)} ${UA}, ${x.km_diff_pct} % de longueur). Sur la carte : trait vert = compteur, pointillés orange = Komoot.</span><button class="p" id="dupd">Mettre à jour le compteur</button></div>`
   :x.komoot_id&&!x.file?`<div class="banner" style="border-left-color:var(--mut)"><span><b>Synchro non vérifiée</b> : le GPX Komoot n'est pas téléchargé, la trace n'a pas été comparée.</span><button id="ddl">Télécharger et vérifier</button></div>`:"";
  $("rdetail").innerHTML=`<div class="row"><div><h3 class="title">${esc(x.name)}</h3><div class="sub">Sur le compteur · dossier ${x.slot} · ${d.device_points} points (tracé tel que stocké sur le compteur)</div><div class="mut" style="font-size:12.5px;margin-top:3px;max-width:72ch">Origine : ${esc(originOf(x))}</div></div><span style="flex:1"></span><button id="rdel1" class="del">Supprimer</button></div>
   ${sync}<div id="dcover" style="margin-top:8px"></div><div class="tiles">${statTiles(d.stats)}</div><div id="rmap" class="mapbox"></div><div id="rchart"></div>`;
  drawMap($("rmap"),d.track,{layers:d.other_track?[{pts:d.other_track,color:"#ffb12e",width:3,dash:"7 5"}]:[]});if(d.stats.has_ele)chart($("rchart"),d.stats.profile.map(r=>({...r,alt:A(r.alt)})),"alt","PROFIL D'ALTITUDE",UA,"var(--amber)");
  $("rdel1").onclick=()=>libDelete([x]);if($("dupd"))$("dupd").onclick=()=>libUpdate([x]);
+ if($("dold"))$("dold").onclick=async()=>{$("dold").disabled=true;await libDownload([x.komoot_id]);await listRoutes();showLib(id)};
  if($("ddl"))$("ddl").onclick=async()=>{$("ddl").disabled=true;await libDownload([x.komoot_id]);await listRoutes();showLib(id)};
  mapCover({items:[x.id]},"dcover")}
-async function libDownload(ids){const r=await api("/api/library/komoot-gpx",{method:"POST",body:JSON.stringify({ids})});if(!r.started){alert("Une autre opération est en cours : réessayez dans un instant.");return}
- for(;;){const j=await api("/api/job");$("lfoot").innerHTML=`<span class="mut" style="font-size:12.5px">${SPIN}Lecture des traces sur Komoot… ${(j.progress||[0,0]).join(" / ")}</span>`;if(!j.running){if(j.error)alert(j.error);return}await new Promise(r=>setTimeout(r,1000))}}
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function libDownload(ids,quiet){
+ for(let t=0;;t++){const r=await api("/api/library/komoot-gpx",{method:"POST",body:JSON.stringify({ids})});if(r.started)break;   // un téléchargement déjà en cours: on attend son tour
+  if(t>=180){libProg(null);if(!quiet)alert("Une autre opération est en cours : réessayez dans un instant.");return false}libProg("Lecture des traces sur Komoot…");await pause(1000)}
+ for(;;){const j=await api("/api/job/komoot"),[d,n]=j.progress||[0,0];libProg(n?`Lecture des traces sur Komoot… ${d} / ${n}`:"Lecture des traces sur Komoot…");
+  if(!j.running){libProg(null);if(j.error){if(!quiet)alert(j.error);return false}return j.result||{}}await pause(1000)}}
+function libProg(text){LPROG=text;if(text&&$("lprog"))$("lprog").textContent=text;else libSummary(libFiltered().length)}
 async function libWrite(items){const fav=LIB.filter(x=>x.on_device).length;if(fav+items.length>20){alert(`Le compteur garde 20 favoris au plus : il y en a déjà ${fav}, vous en ajoutez ${items.length}. Supprimez-en d'abord.`);return}
- if(!confirm(`Écrire ${items.length} parcours sur le compteur ?\n\n• ${items.map(x=>x.name).join("\n• ")}\n\nÀ tracé standard (comme FlowSync). Redémarrez le compteur ensuite.`))return;
+ if(!await ask(`Écrire ${items.length} parcours sur le compteur ?\n\n• ${items.map(x=>x.name).join("\n• ")}\n\nÀ tracé standard (comme FlowSync). Redémarrez le compteur ensuite.`))return;
  const miss=items.filter(x=>!x.file&&x.komoot_id);if(miss.length){await libDownload(miss.map(x=>x.komoot_id));await listRoutes();items=LIB.filter(y=>items.some(x=>x.id===y.id||(x.komoot_id&&y.komoot_id===x.komoot_id)))}
- const done=[],errs=[];let n=0;for(const x of items){if(!x.file){errs.push(`${x.name}: GPX absent`);continue}$("lfoot").innerHTML=`<span class="mut" style="font-size:12.5px">${SPIN}Écriture sur le compteur ${++n} / ${items.length} : ${esc(x.name)}…</span>`;
+ const done=[],errs=[];let n=0;for(const x of items){if(!x.file){errs.push(`${x.name}: GPX absent`);continue}libBusy(`Écriture sur le compteur ${++n} / ${items.length} : ${esc(x.name)}…`);
   const r=await api("/api/put-route",{method:"POST",body:JSON.stringify({file:x.file,name:safeName(x.name,true),hd:false})});r.error?errs.push(`${x.name}: ${r.error}`):done.push(r)}
  LSEL=new Set();await listRoutes();alert(`${done.length} parcours écrit${done.length>1?"s":""}${done.every(r=>r.verified)?" et vérifié"+(done.length>1?"s":""):" (relecture différente pour certains)"}.${errs.length?"\n\nErreurs :\n"+errs.join("\n"):""}\n\nÉteignez puis rallumez le compteur pour les voir.`)}
-async function libUpdate(items){if(!confirm(`Mettre à jour ${items.length} parcours du compteur avec la trace Komoot ?\n\n• ${items.map(x=>x.name).join("\n• ")}\n\nLe nom et le favori sont conservés ; l'ancien fichier est copié sur ce PC.`))return;
- const errs=[];for(const x of items){$("lfoot").innerHTML=`<span class="mut" style="font-size:12.5px">${SPIN}Mise à jour sur le compteur : ${esc(x.name)}…</span>`;const r=await api("/api/update-route",{method:"POST",body:JSON.stringify({slot:x.slot,file:x.file,hd:false})});if(r.error)errs.push(`${x.name}: ${r.error}`)}
+async function libUpdate(items){if(!await ask(`Mettre à jour ${items.length} parcours du compteur avec la trace Komoot ?\n\n• ${items.map(x=>x.name).join("\n• ")}\n\nLe nom et le favori sont conservés ; l'ancien fichier est copié sur ce PC.`))return;
+ const errs=[];for(const x of items){libBusy(`Mise à jour sur le compteur : ${esc(x.name)}…`);const r=await api("/api/update-route",{method:"POST",body:JSON.stringify({slot:x.slot,file:x.file,hd:false})});if(r.error)errs.push(`${x.name}: ${r.error}`)}
  LSEL=new Set();await listRoutes();if(LCUR)showLib(LCUR);alert(errs.length?"Erreurs :\n"+errs.join("\n"):"Mis à jour. Éteignez puis rallumez le compteur pour voir les nouvelles traces.")}
-async function libDelete(items){if(!confirm(`Supprimer ${items.length>1?items.length+" parcours":"ce parcours"} du compteur ?\n\n• ${items.map(x=>x.name).join("\n• ")}\n\nC'est définitif. Les séances ne sont pas touchées.`))return;
- const errs=[];let n=0;for(const x of items){$("lfoot").innerHTML=`<span class="mut" style="font-size:12.5px">Suppression ${++n} / ${items.length}…</span>`;const r=await api("/api/remove-route",{method:"POST",body:JSON.stringify({slot:x.slot})});r.error?errs.push(`${x.name}: ${r.error}`):LSEL.delete(x.id)}
+async function libDelete(items){if(!await ask(`Supprimer ${items.length>1?items.length+" parcours":"ce parcours"} du compteur ?\n\n• ${items.map(x=>x.name).join("\n• ")}\n\nC'est définitif. Les séances ne sont pas touchées.`,true))return;
+ const errs=[];let n=0;for(const x of items){libBusy(`Suppression ${++n} / ${items.length}…`);const r=await api("/api/remove-route",{method:"POST",body:JSON.stringify({slot:x.slot})});r.error?errs.push(`${x.name}: ${r.error}`):LSEL.delete(x.id)}
  if(items.some(x=>x.id===LCUR)){LCUR=null;$("rdetail").innerHTML='<span class="mut">Parcours supprimé. Choisissez un autre parcours.</span>'}
  await listRoutes();alert(errs.length?"Erreurs :\n"+errs.join("\n"):"Supprimé. Redémarrez le compteur pour actualiser sa liste.")}
 
 /* import d'un GPX (fichier ou Komoot): aperçu avant écriture */
 function showImportPreview(r,back){CURF=r;const s=r.stats;
- $("rdetail").innerHTML=`${back?'<button id="kback" style="margin-bottom:10px">← Retour à la liste Komoot</button>':""}<div><h3 class="title">${esc(r.original_name)}</h3><div class="sub">Nouveau parcours · ${back?"depuis Komoot":"fichier"} ${esc(r.file)} · ${r.gpx_points} points dans le GPX</div></div>
+ $("rdetail").innerHTML=`<div><h3 class="title">${esc(r.original_name)}</h3><div class="sub">Nouveau parcours · fichier ${esc(r.file)} · ${r.gpx_points} points dans le GPX</div></div>
   <div class="row" style="margin:12px 0 2px"><label>Nom sur le compteur <input id="rname" size="30" maxlength="30"></label><span id="rname_hint" class="mut" style="font-size:12.5px"></span></div>
   <div id="pvcover" style="margin-top:10px"></div><div class="tiles">${statTiles(s)}</div><div id="pvmap" class="mapbox"></div><div id="pvchart"></div>
   <div class="row" style="margin:14px 0 4px"><label class="row" style="gap:5px"><input type="radio" name="q" value="std" checked> Standard</label><label class="row" style="gap:5px"><input type="radio" name="q" value="hd"> Détaillé (HD)</label>
    <span class="mut" style="font-size:13px">Standard : ${r.standard.points} points (écart max ${A(r.standard.tolerance_m)} ${UA}, comme FlowSync) · HD : ${r.hd.points} points (écart max ${A(r.hd.tolerance_m)} ${UA})</span></div>
   <div class="row"><button class="p" id="put">Écrire sur le compteur</button><span id="putstate" class="mut"></span></div>`;
- if(back&&$("kback"))$("kback").onclick=()=>showKomoot();
  $("rname").value=r.name;$("rname_hint").textContent=r.name!==r.original_name?`Nom d'origine : « ${r.original_name} » (accents et caractères spéciaux retirés)`:"";
  $("rname").oninput=e=>{const v=safeName(e.target.value);if(v!==e.target.value)e.target.value=v};$("rname").onblur=e=>{e.target.value=safeName(e.target.value,true)};
  drawMap($("pvmap"),r.track);mapCover(r.file,"pvcover");
  if(s.has_ele)chart($("pvchart"),s.profile.map(r=>({...r,alt:A(r.alt)})),"alt","PROFIL D'ALTITUDE",UA,"var(--amber)");else $("pvchart").innerHTML='<p class="mut" style="font-size:13px">Ce fichier ne contient pas d\'altitudes : le compteur affichera un parcours plat.</p>';
- $("put").onclick=async()=>{const name=safeName($("rname").value,true)||CURF.name;if(!confirm(`Écrire « ${name} » sur le compteur ?`))return;$("put").disabled=true;$("putstate").innerHTML=SPIN+"Écriture sur le compteur…";
+ $("put").onclick=async()=>{const name=safeName($("rname").value,true)||CURF.name;if(!await ask(`Écrire « ${name} » sur le compteur ?`))return;$("put").disabled=true;$("putstate").innerHTML=SPIN+"Écriture sur le compteur…";
   const hd=document.querySelector("input[name=q]:checked").value==="hd",w=await api("/api/put-route",{method:"POST",body:JSON.stringify({file:CURF.file,name,hd})});$("put").disabled=false;
   $("putstate").innerHTML=w.error?`<span class="err">${esc(w.error)}</span>`:`<span class="${w.verified?"ok":"warn"}">${w.verified?"Écrit et vérifié":"Écrit mais relecture différente"} (dossier ${w.slot}, ${w.points} points). ${esc(w.note)}</span>`;if(!w.error)listRoutes()}}
 async function upload(f){RCUR=null;CURF=null;document.querySelectorAll("#rlist .it").forEach(e=>e.classList.remove("on"));$("rdetail").innerHTML='<span class="mut">Analyse du fichier…</span>';
  try{const fd=new FormData();fd.append("file",f);const r=await api("/api/preview",{method:"POST",body:fd});if(r.error){$("rdetail").innerHTML=`<span class="err">${esc(r.error)}</span>`;return}showImportPreview(r,false)}
  catch(e){$("rdetail").innerHTML=`<span class="err">Analyse impossible : ${esc(e.message||e)}</span>`}}
 
-/* Komoot (API interne de Komoot, non officielle): connexion, liste des tours, import */
-let KOM={tours:[],kind:"planned"};
-function renderKomootLogin(msg){RCUR=null;CURF=null;document.querySelectorAll("#rlist .it").forEach(e=>e.classList.remove("on"));
- $("rdetail").innerHTML=`<h3 class="title">Komoot</h3><p class="mut" style="max-width:66ch;margin:6px 0 12px">Connectez-vous avec votre compte Komoot pour retrouver vos itinéraires ici et les envoyer au compteur. Votre mot de passe sert uniquement à la connexion et n'est <b>pas enregistré</b> : Komoot renvoie un jeton, conservé sur ce PC et chiffré par Windows.</p>
-  <div class="row"><input id="kemail" type="email" placeholder="Adresse e-mail Komoot" size="32" autocomplete="username"><input id="kpass" type="password" placeholder="Mot de passe" size="24" autocomplete="current-password"><button class="p" id="klogin">Se connecter</button></div>
-  <div id="kmsg" style="margin-top:10px">${msg?`<span class="err">${esc(msg)}</span>`:""}</div>
-  <p class="mut" style="font-size:12.5px;max-width:66ch;margin-top:14px">Ce programme utilise l'interface interne de Komoot (la même que ses applications), non documentée : elle peut cesser de fonctionner sans préavis. Il n'est ni affilié à Komoot ni approuvé par Komoot. N'utilisez que votre propre compte. Si vous vous connectez à Komoot avec Google ou Apple, il se peut que vous n'ayez pas de mot de passe Komoot : dans ce cas, déposez plutôt le fichier GPX exporté depuis Komoot.</p>`;
- const go=async()=>{const e=$("kemail").value.trim(),p=$("kpass").value;if(!e||!p){$("kmsg").innerHTML='<span class="err">Saisissez l\'adresse e-mail et le mot de passe.</span>';return}
-  $("klogin").disabled=true;$("kmsg").innerHTML='<span class="mut">Connexion à Komoot…</span>';
-  const r=await api("/api/komoot/login",{method:"POST",body:JSON.stringify({email:e,password:p})});$("kpass").value="";
-  if(r.error){$("klogin").disabled=false;$("kmsg").innerHTML=`<span class="err">${esc(r.error)}</span>`;return}
-  SVC.komoot={connected:true,username:r.username};komSync();showKomoot()};
- $("klogin").onclick=go;$("kpass").onkeydown=ev=>{if(ev.key==="Enter")go()}}
+/* Komoot (API interne de Komoot, non officielle): la connexion est dans « Connexions », ici on actualise */
 const plain=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-async function showKomoot(){LCUR=null;document.querySelectorAll("#rlist .it").forEach(e=>e.classList.remove("on"));$("rdetail").innerHTML='<span class="mut">Komoot…</span>';
- const sv=await api("/api/services");SVC.komoot=sv.komoot||{};if(!SVC.komoot.connected){renderKomootLogin();return}
- const miss=LIB.filter(x=>x.komoot_id&&!x.file).length;
- $("rdetail").innerHTML=`<div class="row"><h3 class="title">Komoot</h3><span class="mut">${esc(SVC.komoot.username||"")}</span><span style="flex:1"></span><button id="klogout">Se déconnecter</button></div>
-  <p class="mut" style="max-width:66ch;margin:8px 0">Vos itinéraires Komoot s'ajoutent à la liste de gauche ; ceux qui sont déjà sur le compteur n'y figurent qu'une fois, avec leur état de synchronisation. Dernière liste : ${esc((LINFO.komoot_fetched||"jamais"))}.</p>
-  <div class="row"><select id="kkind"><option value="planned">Itinéraires planifiés</option><option value="recorded">Sorties enregistrées</option></select><button class="p" id="kref">Actualiser la liste</button><button id="kdl" ${miss?"":"disabled"}>Télécharger les GPX manquants (${miss})</button></div>
-  <div id="kmsg" style="margin-top:10px"></div>
-  <p class="mut" style="font-size:12.5px;max-width:66ch;margin-top:12px">Les miniatures et la comparaison des traces demandent le GPX de chaque parcours : il est téléchargé dans le dossier « komoot » de vos données, avec une courte pause entre deux requêtes. Interface interne de Komoot, non officielle.</p>`;
- $("kref").onclick=async()=>{$("kref").disabled=true;$("kmsg").innerHTML='<span class="mut">'+SPIN+'Lecture de vos itinéraires sur Komoot…</span>';const r=await api("/api/library/komoot-refresh",{method:"POST",body:JSON.stringify({kind:$("kkind").value})});
-  if(r.error){$("kmsg").innerHTML=`<span class="err">${esc(r.error)}</span>`;$("kref").disabled=false;if(/refus/.test(r.error)){SVC.komoot={};renderKomootLogin(r.error)}return}
-  await listRoutes();$("kmsg").innerHTML=`<span class="ok">${r.count} itinéraires dans votre compte.</span>`;showKomootCount()};
- $("kdl").onclick=async()=>{const ids=LIB.filter(x=>x.komoot_id&&!x.file).map(x=>x.komoot_id).slice(0,60);await libDownload(ids);await listRoutes();showKomoot()};
- $("klogout").onclick=async()=>{if(!confirm("Se déconnecter de Komoot ? Le jeton enregistré sur ce PC sera effacé."))return;await api("/api/komoot/logout",{method:"POST"});SVC.komoot={};komSync();renderKomootLogin()}}
-function komSync(){renderConnKomoot();$("sendkom").classList.toggle("hid",!(SVC.komoot&&SVC.komoot.connected));$("au_komnote").textContent=(SVC.komoot&&SVC.komoot.connected)?"":"(connectez-vous d'abord à Komoot ci-dessus)"}
-function showKomootCount(){}
-$("rkom").onclick=showKomoot;
+let LMSGT=null;
+async function komConnected(){const sv=await api("/api/services");SVC.komoot=sv.komoot||{};return!!SVC.komoot.connected}
+async function komRefresh(kinds){const b=$("rkom");if(b.classList.contains("busy"))return;b.classList.add("busy");LMSG=null;libProg("Lecture de vos itinéraires sur Komoot…");
+ while(KBUSY)await pause(300);   // l'actualisation automatique finit d'abord
+ KBUSY=true;KOMAUTO=Date.now();
+ try{libProg("Lecture de vos itinéraires sur Komoot…");const r=await api("/api/library/komoot-refresh",{method:"POST",body:JSON.stringify({kinds})});
+  if(r.error){libProg(null);alert(r.error);if(/refus/.test(r.error))await loadSessions();return}
+  LPROG=null;await listRoutes();libGone();const t=await komTraces(r);komSay(r,t)}
+ catch(e){LPROG=null;renderLib();alert(String(e.message||e))}finally{KBUSY=false;b.classList.remove("busy")}}
+function komSay(r,t){LMSG={count:r.count,removed:r.removed,...t};renderLib();clearTimeout(LMSGT);LMSGT=setTimeout(()=>{LMSG=null;renderLib()},t.left||t.failed||r.removed?30000:9000)}
+/* le parcours affiché vient de disparaître de la liste: on vide le détail */
+function libGone(){if(LCUR&&!LIB.some(x=>x.id===LCUR)){LCUR=null;$("rdetail").innerHTML='<span class="mut">Ce parcours n\'est plus dans la liste. Choisissez un autre parcours.</span>'}}
+/* traces à télécharger après une actualisation: d'abord les modifiées, puis les manquantes ; 60 au plus à la fois (API non officielle) */
+async function komTraces(r,quiet){const todo=[...new Set([...(r.stale||[]),...(r.missing||[])])],ids=todo.slice(0,60);if(!ids.length)return{ok:true};
+ const res=await libDownload(ids,quiet);await listRoutes();if(LCUR&&LIB.some(x=>x.id===LCUR))showLib(LCUR);
+ return res?{ok:true,got:res.downloaded,failed:res.failed,left:todo.length-ids.length}:{ok:false,left:todo.length}}
+let KOMAUTO=0;
+async function komAuto(){if(KBUSY||Date.now()-KOMAUTO<600000)return;KOMAUTO=Date.now();KBUSY=true;
+ try{const sv=await api("/api/services");SVC.komoot=sv.komoot||{};if(!SVC.komoot.connected)return;
+  const r=await api("/api/library/komoot-refresh",{method:"POST",body:JSON.stringify({kind:"last"})});if(r.error){KOMAUTO=0;return}
+  await listRoutes();libGone();const t=await komTraces(r,true);if(!t.ok)KOMAUTO=0;if(r.removed)komSay(r,t)}catch(e){KOMAUTO=0;LPROG=null}finally{KBUSY=false}}
+document.querySelector('.nav[data-t="routes"]').addEventListener("click",()=>komAuto());
+$("rkom").onclick=async e=>{e.stopPropagation();if(!$("kmenu").classList.contains("hid")){komMenu(false);return}if(!await komConnected()){document.querySelector('.nav[data-t="connect"]').click();return}komMenu(true)};
 $("radd").onclick=()=>$("file").click();$("file").onchange=e=>{e.target.files[0]&&upload(e.target.files[0]);e.target.value=""};
-const dz=$("drop");dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");e.dataTransfer.files[0]&&upload(e.dataTransfer.files[0])};
+const dz=$("lpanel");dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=e=>{if(!dz.contains(e.relatedTarget))dz.classList.remove("over")};dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");e.dataTransfer.files[0]&&upload(e.dataTransfer.files[0])};
 
 /* Strava: pas d'API (payante) ni de relais via Intervals.icu: on télécharge le FIT et on ouvre la page d'envoi de Strava */
-function stravaSend(id){if(!confirm("Strava n'accepte l'envoi que par sa page web.\n\nLe fichier FIT de cette séance va être téléchargé, puis la page d'envoi de Strava va s'ouvrir dans votre navigateur : choisissez-y ce fichier."))return;
+async function stravaSend(id){if(!await ask("Strava n'accepte l'envoi que par sa page web.\n\nLe fichier FIT de cette séance va être téléchargé, puis la page d'envoi de Strava va s'ouvrir dans votre navigateur : choisissez-y ce fichier."))return;
  const a=document.createElement("a");a.href=`/download/${id}.fit`;a.download="";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>api("/api/open-external",{method:"POST",body:JSON.stringify({target:"strava_upload"})}),900)}
 $("st_open").onclick=()=>api("/api/open-external",{method:"POST",body:JSON.stringify({target:"strava_upload"})});
 $("ab_repo").onclick=()=>api("/api/open-external",{method:"POST",body:JSON.stringify({target:"repo"})});
@@ -550,11 +729,11 @@ function renderConnKomoot(msg){const k=SVC.komoot||{},b=$("ck_body");if(!b)retur
   <div id="ck_msg" style="margin-top:10px">${msg?`<span class="err">${esc(msg)}</span>`:""}</div>${note}`;
   const go=async()=>{const e=$("ck_email").value.trim(),p=$("ck_pass").value;if(!e||!p){$("ck_msg").innerHTML='<span class="err">Saisissez l\'adresse e-mail et le mot de passe.</span>';return}
    $("ck_go").disabled=true;$("ck_msg").innerHTML='<span class="mut">'+SPIN+'Connexion à Komoot…</span>';const r=await api("/api/komoot/login",{method:"POST",body:JSON.stringify({email:e,password:p})});$("ck_pass").value="";
-   if(r.error){renderConnKomoot(r.error);return}await loadSessions()};
+   if(r.error){renderConnKomoot(r.error);return}KOMAUTO=0;await loadSessions()};
   $("ck_go").onclick=go;$("ck_pass").onkeydown=ev=>{if(ev.key==="Enter")go()}}
  else{b.innerHTML=`<div class="row"><span>Connecté en tant que <b>${esc(k.username||"")}</b></span><span style="flex:1"></span><button id="ck_off">Se déconnecter</button></div>
   <p class="mut" style="margin:10px 0 0;max-width:70ch">Dans l'onglet Séances, les boutons « → Komoot » et « Envoyer à Komoot » envoient la séance au format FIT. Komoot lui donne la visibilité par défaut de votre compte (un réglage de Komoot, comme avec Polar Flow : si votre compte est public, la séance l'est aussi). Une séance que Komoot connaît déjà n'est pas recréée.</p>${note}`;
-  $("ck_off").onclick=async()=>{if(!confirm("Se déconnecter de Komoot ? Le jeton enregistré sur ce PC sera effacé."))return;await api("/api/komoot/logout",{method:"POST"});await loadSessions()}}}
+  $("ck_off").onclick=async()=>{if(!await ask("Se déconnecter de Komoot ? Le jeton enregistré sur ce PC sera effacé.",true))return;await api("/api/komoot/logout",{method:"POST"});await loadSessions()}}}
 /* intervals */
 $("iv_go").onclick=async()=>{if(!$("iv_key").value.trim()){alert(SVC&&SVC.intervals&&SVC.intervals.configured?"Une clé est déjà enregistrée sur ce PC. Pour la remplacer, collez la nouvelle clé d'API.":"Collez d'abord votre clé d'API Intervals.icu.");return}const r=await api("/api/intervals/config",{method:"POST",body:JSON.stringify({athlete_id:$("iv_id").value,api_key:$("iv_key").value})});if(r.ok){$("iv_key").value="";$("iv_id").value=r.athlete_id||"0";alert("Intervals.icu : connecté ("+r.name+")"+(r.note?"\n\n"+r.note:""))}else alert(r.error||"Erreur");loadSessions()};
 $("iv_off").onclick=async()=>{await api("/api/disconnect",{method:"POST",body:JSON.stringify({service:"intervals"})});loadSessions()};
@@ -622,7 +801,7 @@ function mapDraw(){const m=MAPM,st=MAPST;if(!st||!$("mapfab"))return;if(st.error
  $("mf_plan").onclick=mapPlan;$("ed_open").onclick=()=>document.querySelector('.nav[data-t="map"]').click();if($("mresume"))$("mresume").onclick=()=>mapWrite(st.pending_write.map_id,true);
  if($("mhere"))$("mhere").onclick=()=>{o.dev=false;o.home=true;o.r=50;mapDraw();mapPlan()};
  $("mapfab").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>mapWrite(b.dataset.w));
- $("mapfab").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer cette carte de ce PC ? (Le compteur n'est pas modifié.)"))return;const r=await api("/api/map/delete",{method:"POST",body:JSON.stringify({map_id:b.dataset.d})});if(r.error)alert(r.error);mapRefresh()})}
+ $("mapfab").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(!await ask("Supprimer cette carte de ce PC ? (Le compteur n'est pas modifié.)",true))return;const r=await api("/api/map/delete",{method:"POST",body:JSON.stringify({map_id:b.dataset.d})});if(r.error)alert(r.error);mapRefresh()})}
 function mapOpts(){const o=MAPOPT;o.dev=$("mf_dev").checked;o.home=$("mf_home").checked;o.r=+$("mf_r").value;o.margin=+$("mf_m").value;
  const body={margin_km:o.margin,sources:{device_routes:o.dev,gpx:o.gpx,items:o.items||[]}};if(o.home&&MAPM)body.home={lat:MAPM.lat,lon:MAPM.lon,half_km:o.r};return body}
 async function mapPlan(){const body=mapOpts();if(!body.sources.device_routes&&!body.sources.gpx.length&&!body.sources.items.length&&!body.home){$("mf_res").innerHTML='<span class="warn">Cochez au moins une source.</span>';return}
@@ -640,11 +819,11 @@ function mapSvg(p){const r=p.rings,W=360,H=190;let la0=1e9,la1=-1e9,lo0=1e9,lo1=
  const X=b=>ox+(b-lo0)*k*sc,Y=a=>oy+(la1-a)*sc;
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;background:var(--panel2);border-radius:8px;border:1px solid var(--line)">${r.map(q=>`<polygon points="${q.map(([a,b])=>X(b).toFixed(1)+","+Y(a).toFixed(1)).join(" ")}" fill="var(--lime)" fill-opacity=".22" stroke="var(--lime)" stroke-width=".8"/>`).join("")}</svg>`}
 async function mapBuild(p){const need=(p.download_mb||0)+(p.tools.installed?0:p.tools.download_mb);
- if(!confirm(`Fabriquer cette carte ?\n\n${need?"Téléchargement : "+fmtMo(need)+" (outils et données OpenStreetMap, une seule fois).\n":""}Durée estimée : environ ${p.minutes} minutes. Le compteur n'est pas modifié à cette étape.`))return;
+ if(!await ask(`Fabriquer cette carte ?\n\n${need?"Téléchargement : "+fmtMo(need)+" (outils et données OpenStreetMap, une seule fois).\n":""}Durée estimée : environ ${p.minutes} minutes. Le compteur n'est pas modifié à cette étape.`))return;
  const r=await api("/api/map/build",{method:"POST",body:JSON.stringify({plan_id:p.plan_id,name:$("mf_name").value})});
  if(!r.started){$("mf_job").innerHTML='<span class="warn">Une fabrication de carte est déjà en cours : suivez-la ci-dessous ou dans l\'onglet Carte.</span>';return}jobsTick()}
 async function mapWrite(id,resume,boxId="mf_job"){const m=MAPST.maps.find(x=>x.id===id);if(!m)return;
- if(!confirm(`${resume?"Reprendre l'écriture de":"Écrire"} la carte « ${m.name} » (${fmtMo(m.size/1e6)}) sur le compteur ?\n\n• La carte actuelle du compteur est d'abord copiée sur ce PC si ce n'est pas déjà fait.\n• Le compteur doit rester branché pendant l'opération (environ ${Math.max(1,Math.round(m.size/2.2e6/60*2))} minutes).\n• Ensuite, éteignez puis rallumez le compteur.`))return;
+ if(!await ask(`${resume?"Reprendre l'écriture de":"Écrire"} la carte « ${m.name} » (${fmtMo(m.size/1e6)}) sur le compteur ?\n\n• La carte actuelle du compteur est d'abord copiée sur ce PC si ce n'est pas déjà fait.\n• Le compteur doit rester branché pendant l'opération (environ ${Math.max(1,Math.round(m.size/2.2e6/60*2))} minutes).\n• Ensuite, éteignez puis rallumez le compteur.`))return;
  const r=await api("/api/map/write",{method:"POST",body:JSON.stringify({map_id:id})});
  if(!r.started){alert("Une autre opération est en cours sur le compteur : attendez la fin, puis réessayez.");return}jobsTick()}
 /* tâches de fond (fabrication et écriture de carte): liste d'étapes avec une barre chacune, suivie sur toutes les pages et reprise si on change d'onglet */
@@ -699,9 +878,9 @@ async function mapCover(src,elId){const file=typeof src==="string"?src:null;cons
 $("settime").onclick=setTime;
 
 /* appelée aussi par le programme quand on clique sur la croix de la fenêtre */
-function showClosing(){document.body.innerHTML='<div style="padding:60px;color:var(--ink);font:18px var(--txt)"><div class="num" style="font-size:34px;color:var(--lime);margin-bottom:10px">Fermeture en cours…</div><div id="qmsg" class="mut">Fin de la lecture en cours, puis fermeture de la session du compteur. La fenêtre se fermera toute seule.</div></div>'}
-$("quit").onclick=async()=>{if(syncing&&!confirm("Une lecture est en cours : elle sera interrompue proprement. Quitter ?"))return;
- showClosing();
+function showClosing(){QUITTING=true;document.body.innerHTML='<div style="padding:60px;color:var(--ink);font:18px var(--txt)"><div class="num" style="font-size:34px;color:var(--lime);margin-bottom:10px">Fermeture en cours…</div><div id="qmsg" class="mut">Fin de la lecture en cours, puis fermeture de la session du compteur. La fenêtre se fermera toute seule.</div></div>'}
+$("quit").onclick=async()=>{QUITTING=true;const writing=WRITES>0;showClosing();
+ if(writing){$("qmsg").textContent="Fin de l'écriture sur le compteur, puis fermeture. Ne le débranchez pas.";while(WRITES>0)await new Promise(r=>setTimeout(r,200))}
  await api("/api/quit",{method:"POST"}).catch(()=>{});
  for(let i=0;i<80;i++){await new Promise(r=>setTimeout(r,500));try{const c=new AbortController(),t=setTimeout(()=>c.abort(),1500);await fetch("/api/ping",{cache:"no-store",signal:c.signal});clearTimeout(t)}catch(e){break}}
  const m=document.getElementById("qmsg");if(m){m.innerHTML="Programme arrêté, la session du compteur est refermée. Vous pouvez fermer cette fenêtre."}try{window.close()}catch(e){}};
@@ -743,13 +922,13 @@ const edMissing=()=>LIB.filter(x=>ED.inc.has(x.id)&&x.komoot_id&&!x.file&&!x.on_
 async function edFetch(){if(ED.fetching)return;ED.fetching=true;const note=h=>{const n=$("ed_note");if(n)n.innerHTML=h};
  try{for(let need=edMissing();need.length;need=edMissing()){const ids=need.map(x=>x.komoot_id).slice(0,60);note(`${SPIN}Lecture de ${ids.length} trace(s) sur Komoot…`);
    const r=await api("/api/library/komoot-gpx",{method:"POST",body:JSON.stringify({ids})});
-   if(!r.started){note('<span class="warn">Une autre opération est en cours sur le compteur : réessayez dans un instant.</span>');break}
-   let err=null;for(;;){const j=await api("/api/job");note(`${SPIN}Lecture des traces sur Komoot… ${(j.progress||[0,0]).join(" / ")}`);if(!j.running){err=j.error;break}await new Promise(r=>setTimeout(r,900))}
+   if(!r.started){note('<span class="warn">Une autre opération est en cours : réessayez dans un instant.</span>');break}
+   let err=null;for(;;){const j=await api("/api/job/komoot");note(`${SPIN}Lecture des traces sur Komoot… ${(j.progress||[0,0]).join(" / ")}`);if(!j.running){err=j.error;break}await new Promise(r=>setTimeout(r,900))}
    await listRoutes();edList();edDraw();edPlanSoon();
    if(err){note(`<span class="err">${esc(err)}</span>`);break}}
   if(!edMissing().length&&$("ed_note")&&!/err|warn/.test($("ed_note").innerHTML))note("")}finally{ED.fetching=false}}
-function edSelect(ids){const miss=LIB.filter(x=>ids.has(x.id)&&x.komoot_id&&!x.file&&!x.on_device).length;
- if(miss>10&&!confirm(`${miss} traces Komoot ne sont pas encore sur ce PC. Les télécharger maintenant (environ ${Math.ceil(miss*0.4)} secondes) ?\n\nSinon, seuls les parcours déjà disponibles sont cochés.`))ids=new Set(LIB.filter(x=>ids.has(x.id)&&(x.file||x.on_device)).map(x=>x.id));
+async function edSelect(ids){const miss=LIB.filter(x=>ids.has(x.id)&&x.komoot_id&&!x.file&&!x.on_device).length;
+ if(miss>10&&!await ask(`${miss} traces Komoot ne sont pas encore sur ce PC. Les télécharger maintenant (environ ${Math.ceil(miss*0.4)} secondes) ?\n\nSinon, seuls les parcours déjà disponibles sont cochés.`))ids=new Set(LIB.filter(x=>ids.has(x.id)&&(x.file||x.on_device)).map(x=>x.id));
  ED.inc=ids;edList();edDraw();edPlanSoon();edFetch()}
 $("ed_all").onclick=()=>edSelect(new Set(LIB.map(x=>x.id)));$("ed_none").onclick=()=>edSelect(new Set());
 $("ed_dev").onclick=()=>edSelect(new Set(LIB.filter(x=>x.on_device).map(x=>x.id)));
@@ -810,7 +989,7 @@ function edRight(err){const p=ED.plan,o=ED,nd=[...o.inc].filter(id=>LIB.find(x=>
  if($("ed_build"))$("ed_build").onclick=edBuild;if($("ed_wr"))$("ed_wr").onclick=()=>libWrite(LIB.filter(x=>!x.on_device&&ED.inc.has(x.id)));
  if($("ed_wmap"))$("ed_wmap").onclick=async()=>{await mapRefresh();mapWrite(o.built.id,false,"ed_job")}}
 async function edBuild(){const p=ED.plan;if(!p)return;const need=(p.download_mb||0)+(p.tools.installed?0:p.tools.download_mb);
- if(!confirm(`Fabriquer cette carte (${PROFN[ED.profile][0]}${ED.contours!=="none"?", courbes de niveau « "+CONTN[ED.contours][0].toLowerCase()+" »":""}) ?\n\n${need?"Téléchargement : "+fmtMo(need)+" (outils, données OpenStreetMap"+(p.dem?" et altitudes":"")+", une seule fois).\n":""}Durée estimée : environ ${p.minutes} minutes. Le compteur n'est pas modifié à cette étape.`))return;
+ if(!await ask(`Fabriquer cette carte (${PROFN[ED.profile][0]}${ED.contours!=="none"?", courbes de niveau « "+CONTN[ED.contours][0].toLowerCase()+" »":""}) ?\n\n${need?"Téléchargement : "+fmtMo(need)+" (outils, données OpenStreetMap"+(p.dem?" et altitudes":"")+", une seule fois).\n":""}Durée estimée : environ ${p.minutes} minutes. Le compteur n'est pas modifié à cette étape.`))return;
  const name=($("ed_name").value||"").trim()||"Ma carte";const r=await api("/api/map/build",{method:"POST",body:JSON.stringify({plan_id:p.plan_id,name,refresh:!!(ED.refresh&&p.osm_date)})});
  if(!r.started){$("ed_job").innerHTML='<span class="warn">Une fabrication est déjà en cours : elle est suivie ci-dessous.</span>';jobsTick();return}
  jobsTick()}

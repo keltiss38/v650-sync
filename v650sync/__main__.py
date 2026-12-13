@@ -72,7 +72,7 @@ def main(argv=None):
         if not args.yes:
             print("Rien n'a été changé. Ajoutez --yes pour régler l'heure du compteur sur celle du PC.")
             return
-        print(service.set_clock())
+        print({k: v for k, v in service.set_clock().items() if k != "profile"})  # le profil (nom du titulaire...) n'est pas affiché
         return
     if args.cmd == "ui":
         from .webui import serve

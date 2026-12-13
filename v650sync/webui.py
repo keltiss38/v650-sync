@@ -19,15 +19,16 @@ from . import __version__, jobs, journal, komoot, mapgen, mapservice, paths, rou
 REPO_URL = "https://github.com/keltiss38/v650-sync"
 
 LOG = journal.get("web")
-QUIET_PATHS = ("/api/ping", "/api/job", "/api/jobs", "/favicon.png", "/api/closing")  # appelés toutes les secondes: pas dans le journal
+QUIET_PATHS = ("/api/ping", "/api/job", "/api/job/komoot", "/api/jobs", "/favicon.png", "/api/closing")  # appelés toutes les secondes: pas dans le journal
 PLANS = {}  # zone calculée par /api/map/plan, utilisée par /api/map/build
 MAP_CANCEL = threading.Event()
 ID_RE = re.compile(r"^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}Z$")
-# Deux emplacements: « main » pour tout ce qui parle au compteur (une seule session à la fois), « build » pour la fabrication des cartes
-# et l'installation des outils (rien à voir avec le compteur: peut tourner pendant qu'on le lit).
-JOBS = {"main": jobs.new_job(), "build": jobs.new_job()}
+# Trois emplacements: « main » pour tout ce qui parle au compteur (une seule session à la fois), « build » pour la fabrication des cartes
+# et l'installation des outils, « komoot » pour le téléchargement des traces (ni l'un ni l'autre ne touche au compteur: ils peuvent
+# tourner pendant qu'on le cherche ou qu'on le lit).
+JOBS = {"main": jobs.new_job(), "build": jobs.new_job(), "komoot": jobs.new_job()}
 JOB = JOBS["main"]  # le même dictionnaire est réutilisé pour toute la durée du programme
-SLOT_OF = {"map-build": "build", "map-tools": "build"}
+SLOT_OF = {"map-build": "build", "map-tools": "build", "komoot-gpx": "komoot"}
 TITLES = {"connect": "Lecture du compteur", "sync": "Lecture du compteur", "map-build": "Fabrication de la carte", "map-tools": "Installation des outils de carte",
           "map-write": "Écriture de la carte sur le compteur", "komoot-gpx": "Téléchargement des GPX depuis Komoot"}
 JOB_LOCK = threading.Lock()
@@ -203,10 +204,10 @@ def make_handler(dirs, token, port):
                     self._json({"error": str(e)}, 500)
             elif path == "/api/library":  # parcours du compteur + Komoot + GPX en une liste (copie locale du compteur, sans le contacter)
                 try:
-                    items = routelib.build(dirs)
+                    items, progress = routelib.library(dirs)  # immédiat: ce qui reste à lire se fait en fond
                     k = service.config(dirs).public().get("komoot", {})
-                    self._json({"items": items, "favorites": sum(1 for i in items if i["on_device"]), "komoot": k,
-                                "komoot_fetched": routelib.komoot_cache(dirs)["fetched"]})
+                    self._json({"items": items, "partial": progress is not None, "progress": progress, "favorites": sum(1 for i in items if i["on_device"]), "komoot": k,
+                                "komoot_fetched": routelib.komoot_cache(dirs)["fetched"], "komoot_kinds": routelib.cached_kinds(routelib.komoot_cache(dirs))})
                 except Exception as e:  # noqa: BLE001
                     LOG.error("Erreur dans %s: %s", path, e, exc_info=True)
                     self._json({"error": f"{type(e).__name__}: {e}"}, 500)
@@ -222,6 +223,8 @@ def make_handler(dirs, token, port):
                 self._json(updates.state())
             elif path == "/api/job":
                 self._json(JOB)
+            elif path == "/api/job/komoot":
+                self._json(JOBS["komoot"])
             elif path == "/api/jobs":  # toutes les tâches (page entière: panneau des tâches, reprise après changement d'onglet)
                 self._json({"main": JOBS["main"], "build": JOBS["build"], "now": time.time()})
             elif path.startswith("/api/session/"):
@@ -482,7 +485,10 @@ def make_handler(dirs, token, port):
                     except uploads.UploadError as e:
                         return self._json({"error": str(e)}, 400)
                 if path == "/api/set-time":
-                    return self._json(service.set_clock())
+                    res = service.set_clock()
+                    if JOB["info"].get("profile"):  # la page suit la lecture en cours: elle ne doit plus voir l'ancienne heure
+                        JOB["info"]["profile"] = res["profile"]
+                    return self._json(res)
                 if path == "/api/remove-route":
                     res = service.remove_route(int(body["slot"]))
                     _refresh_local(dirs)
@@ -490,8 +496,11 @@ def make_handler(dirs, token, port):
                 if path.startswith("/api/map/"):
                     return self._json(self._map_api(path, body))
                 if path == "/api/library/komoot-refresh":
+                    kinds = None if body.get("kind") == "last" else [k for k in ("planned", "recorded") if k in (body.get("kinds") or [])]
+                    if kinds == []:
+                        return self._json({"error": "Cochez au moins une liste Komoot."}, 400)
                     try:
-                        return self._json(service.komoot_refresh(dirs, "recorded" if body.get("kind") == "recorded" else "planned"))
+                        return self._json(service.komoot_refresh(dirs, kinds))
                     except komoot.KomootError as e:
                         return self._json({"error": str(e)}, 400)
                 if path == "/api/library/komoot-gpx":
@@ -725,6 +734,8 @@ def serve(data_root, open_browser=True, port=0, keep_alive=False):
     threading.Thread(target=watchdog, daemon=True).start()
     server_thread = threading.Thread(target=srv.serve_forever, daemon=True)
     server_thread.start()
+    if not paths.is_first_run(dirs.root):  # la liste des parcours est préparée pendant que la fenêtre s'ouvre
+        routelib.start_preparing(dirs)
     if open_browser:
         win["managed"] = True  # le temps d'essayer la fenêtre native
         if _run_native(url):  # bloque jusqu'à la fermeture de la fenêtre

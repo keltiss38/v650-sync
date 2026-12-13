@@ -324,6 +324,75 @@ class RouteLibraryTests(unittest.TestCase):
         self.assertIsNone(it["file"])
 
 
+class ProgressiveListTests(RouteLibraryTests):
+    """La liste est donnée tout de suite, puis complétée à mesure que les GPX sont lus et les traces comparées."""
+    test_synchronise_puis_modifie_dans_komoot = test_komoot_seul_gpx_seul_et_rapprochement_par_nom = test_non_verifie_sans_gpx = None
+
+    def _fill(self):
+        self._put_device_route(0, "Ma boucle", self.line, source_id="555")
+        self._gpx(os.path.join(self.dirs.routes_in, "2025-01-01_555_Ma boucle - komoot.gpx"), self.line)
+        self._gpx(os.path.join(self.dirs.routes_in, "2025-01-02_8_Autre - komoot.gpx"), self.line[:60])
+        self._gpx(os.path.join(self.dirs.routes_in, "perso.gpx"), self.line[:30])
+        self.routelib.save_komoot_cache(self.dirs, [{"id": 555, "name": "Ma boucle", "km": 13, "date": "2025-01-01", "up": 100},
+                                                    {"id": 8, "name": "Autre", "km": 6.5, "date": "2025-01-02", "up": 40}])
+
+    def test_quick_list_reads_nothing_then_is_completed(self):
+        self._fill()
+        quick = {i["id"]: i for i in self.routelib._build(self.dirs, quick=True)}
+        self.assertEqual(set(quick), {"d0", "k8"})                    # le GPX ajouté à la main attend d'être lu
+        self.assertEqual((quick["d0"]["pending"], quick["d0"]["status"]), (True, None))
+        self.assertEqual((quick["k8"]["pending"], quick["k8"]["km"], quick["k8"]["dplus"], quick["k8"]["track"]), (True, 6.5, 40, []))
+        self.assertEqual(len(self.routelib._unread(self.dirs)), 3)    # rien n'a été lu
+        # le détail d'un parcours ne complète que lui
+        one = {i["id"]: i for i in self.routelib._build(self.dirs, quick=True, need="d0")}
+        self.assertEqual((one["d0"]["pending"], one["d0"]["status"], one["k8"]["pending"]), (False, "sync", True))
+        items, progress = self.routelib.library(self.dirs)
+        self.assertIsNotNone(progress)
+        self.routelib._PREP.join(30)
+        items, progress = self.routelib.library(self.dirs)
+        self.assertIsNone(progress)
+        self.assertEqual(items, self.routelib.build(self.dirs))
+        self.assertEqual(sorted(i["id"] for i in items), ["d0", "fperso.gpx", "k8"])
+        self.assertFalse(any(i["pending"] for i in items))
+        self.assertEqual(self.routelib.PROGRESS["done"], self.routelib.PROGRESS["total"])
+
+    def test_quick_list_does_not_wait_for_the_preparation(self):
+        self._fill()
+        out = []
+        with self.routelib._LOCK:                                      # préparation en cours: le verrou est pris
+            t = threading.Thread(target=lambda: out.append(self.routelib._build(self.dirs, quick=True)), daemon=True)
+            t.start()
+            t.join(10)
+            self.assertEqual(len(out), 1)
+
+
+class SetClockTests(unittest.TestCase):
+    def test_time_is_taken_once_the_device_is_free(self):
+        """Le réglage peut attendre la fin d'une lecture: le compteur doit recevoir l'heure de l'écriture, pas celle de la demande."""
+        from unittest import mock
+
+        from v650sync import polar_decode as pd
+
+        sent, opened = {}, []
+
+        class Client:
+            def query(self, number, params=None):
+                sent[number] = params
+
+        @contextmanager
+        def busy_device():
+            time.sleep(1.6)  # une autre opération occupe le compteur
+            opened.append(datetime.now(timezone.utc))
+            yield None, Client()
+
+        with mock.patch.object(service, "device", busy_device), mock.patch.object(service, "_profile_from", lambda c: {"local_time": "x", "drift_s": 0}):
+            res = service.set_clock()
+        date, clock = (pd.parse(pd.parse(sent[1])[k][0]) for k in (1, 2))
+        utc = datetime(date[1][0], date[2][0], date[3][0], clock[1][0], clock[2][0], clock[3][0], clock.get(4, [0])[0] * 1000, tzinfo=timezone.utc)
+        self.assertLess(abs((utc - opened[0]).total_seconds()), 1.0)
+        self.assertEqual(res["profile"]["drift_s"], 0)
+
+
 class MakePlanTests(unittest.TestCase):
     """Zone de carte: formes dessinées (surface, trait avec marge), niveaux de détail (sans réseau: l'index Geofabrik est simulé)."""
 
@@ -1109,6 +1178,222 @@ class OwnerTests(unittest.TestCase):
 
     def test_owner_missing_fields(self):
         self.assertEqual(service.owner_from(self._field(5, "Camille")), {"first": "Camille", "last": "", "email": "", "polar_id": None})
+
+
+class KomootModifiedTests(unittest.TestCase):
+    """Parcours modifié sur Komoot: détecté, retéléchargé (ancienne version rangée), et plus jamais annoncé « synchronisé »."""
+
+    def setUp(self):
+        from unittest import mock
+        from v650sync import komoot, routelib
+
+        self.routelib = routelib
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dirs = service.DataDirs(self.tmp.name)
+        os.makedirs(self.dirs.routes_in, exist_ok=True)
+        self.gpx = self._gpx([(45.0 + i * 0.001, 5.0) for i in range(100)])
+        self.tour = {"id": 4242, "name": "Boucle test", "date": "2026-11-01", "km": 11.1, "duration_s": 2700, "changed": "2026-11-01T10:00:00.000Z"}
+        for target, repl in ((komoot, ("get_gpx", lambda u, t, i: self.gpx)), (service, ("_komoot_creds", lambda d: ("u", "t"))),
+                             (service, ("komoot_tours", lambda d, k="planned": {"tours": [dict(self.tour)]}))):
+            p = mock.patch.object(target, *repl)
+            p.start()
+            self.addCleanup(p.stop)
+
+    @staticmethod
+    def _gpx(pts):
+        body = "".join(f'<trkpt lat="{a:.6f}" lon="{b:.6f}"><ele>200</ele></trkpt>' for a, b in pts)
+        return f'<?xml version="1.0"?><gpx version="1.1"><trk><name>Boucle test</name><trkseg>{body}</trkseg></trk></gpx>'.encode()
+
+    def test_komoot_date(self):
+        r = self.routelib
+        self.assertEqual(r.komoot_epoch("1970-01-01T00:01:00.000Z"), 60)
+        self.assertEqual(r.komoot_epoch("1970-01-01T01:01:00+01:00"), 60)
+        self.assertIsNone(r.komoot_epoch(""))
+        self.assertIsNone(r.komoot_epoch("hier"))
+
+    def test_modified_tour_is_flagged_then_downloaded_again(self):
+        service.komoot_refresh(self.dirs)
+        first = service.komoot_fetch(self.dirs, 4242, "Boucle test", "2026-11-01", preview=False)["file"]
+        self.assertEqual(service.komoot_refresh(self.dirs)["stale"], [])
+        # le parcours est modifié (et renommé) sur Komoot, après le téléchargement
+        later = datetime.fromtimestamp(time.time() + 3600, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        self.tour.update(name="Boucle test v2", changed=later)
+        res = service.komoot_refresh(self.dirs, None)
+        self.assertEqual(res["stale"], ["4242"])
+        self.assertTrue(self.routelib.build(self.dirs)[0]["stale"])
+        self.gpx = self._gpx([(45.0 + i * 0.001, 5.01) for i in range(100)])
+        self.assertEqual(service.komoot_download(self.dirs, res["stale"], lambda m: None)["downloaded"], 1)
+        items = self.routelib.build(self.dirs)
+        self.assertEqual(len(items), 1)
+        self.assertFalse(items[0]["stale"])
+        self.assertEqual(items[0]["duration"], 2700)  # durée estimée par Komoot, pour le tri
+        self.assertIn("v2", items[0]["file"])
+        self.assertFalse(os.path.exists(os.path.join(self.dirs.routes_in, first)))
+        self.assertEqual(len(os.listdir(os.path.join(self.dirs.routes_in, "anciennes versions"))), 1)  # rangée, pas effacée
+        self.assertEqual(service.komoot_refresh(self.dirs, None)["stale"], [])
+
+    def test_short_detour_on_a_long_route_is_a_difference(self):
+        base = [(45.0 + i * 0.001, 5.0) for i in range(900)]  # ~100 km
+        simplified = base[::4] + [base[-1]]
+        self.assertTrue(self.routelib.tracks_match(simplified, base)[2])
+        detour = list(base)
+        for i in range(400, 406):  # ~600 m de parcours écartés de ~400 m
+            detour[i] = (detour[i][0], 5.005)
+        mean, pct, same = self.routelib.tracks_match(simplified, detour)
+        self.assertLess(mean, 12)  # la moyenne seule ne le voit pas
+        self.assertFalse(same)
+
+    def test_small_gps_offset_stays_synchronised(self):
+        base = [(45.0 + i * 0.001, 5.0) for i in range(200)]
+        shifted = [(a, b + 0.00008) for a, b in base]  # ~6 m
+        self.assertTrue(self.routelib.tracks_match(base, shifted)[2])
+
+
+class NearestPointTests(unittest.TestCase):
+    def test_grid_gives_the_same_distance_as_looking_at_every_point(self):
+        import random
+
+        from v650sync import routelib
+
+        rnd = random.Random(650)
+        points = [(rnd.uniform(-8000, 8000), rnd.uniform(-8000, 8000)) for _ in range(400)]
+        near = routelib._Nearest(points)
+        probes = [(rnd.uniform(-9000, 9000), rnd.uniform(-9000, 9000)) for _ in range(300)]
+        probes += [(0.0, 0.0), points[7], (60000.0, -45000.0)]  # sur un point, et très loin de tout
+        for y, x in probes:
+            self.assertAlmostEqual(near.distance(y, x), min(math.hypot(y - v, x - u) for v, u in points), places=6)
+
+
+class KomootListsTests(unittest.TestCase):
+    """Itinéraires planifiés et sorties enregistrées: listes réunies, liste décochée masquée, traces à télécharger."""
+
+    def setUp(self):
+        from unittest import mock
+        from v650sync import komoot, routelib
+
+        self.komoot, self.routelib = komoot, routelib
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dirs = service.DataDirs(self.tmp.name)
+        os.makedirs(self.dirs.routes_in, exist_ok=True)
+        # les deux sorties enregistrées portent le même nom générique
+        self.lists = {"planned": [self._tour(1, "Projet", "2026-11-03")],
+                      "recorded": [self._tour(2, "Cyclisme sur route", "2026-11-02"), self._tour(3, "Cyclisme sur route", "2026-11-01")]}
+        self.broken = set()
+
+        def get_gpx(user, token, tid):
+            if tid in self.broken:
+                raise komoot.KomootError("Élément introuvable sur Komoot.")
+            return KomootModifiedTests._gpx([(45.0 + i * 0.001, 5.0 + tid * 0.01) for i in range(50)])
+
+        for target, repl in ((komoot, ("get_gpx", get_gpx)), (service, ("_komoot_creds", lambda d: ("u", "t"))),
+                             (service, ("komoot_tours", lambda d, k="planned": {"tours": [dict(t) for t in self.lists[k]]})),
+                             (service.time, ("sleep", lambda s: None))):
+            p = mock.patch.object(target, *repl)
+            p.start()
+            self.addCleanup(p.stop)
+
+    @staticmethod
+    def _tour(tid, name, date):
+        return {"id": tid, "name": name, "date": date, "km": 5.5, "duration_s": 900, "changed": date + "T10:00:00.000Z"}
+
+    def _items(self):
+        return {i["komoot_id"]: i for i in self.routelib.build(self.dirs)}
+
+    def test_two_lists_are_merged_and_missing_tracks_listed(self):
+        res = service.komoot_refresh(self.dirs, ["planned", "recorded"])
+        self.assertEqual((res["count"], res["stale"], res["missing"]), (3, [], ["1", "2", "3"]))
+        items = self._items()
+        self.assertEqual([items[i]["recorded"] for i in "123"], [False, True, True])
+        # une seule sortie téléchargée: l'autre, de même nom, ne s'approprie pas sa trace
+        self.assertEqual(service.komoot_download(self.dirs, ["3"], lambda m: None), {"downloaded": 1, "failed": 0})
+        items = self._items()
+        self.assertTrue(items["3"]["file"])
+        self.assertIsNone(items["2"]["file"])
+        self.assertEqual(service.komoot_refresh(self.dirs, None)["missing"], ["1", "2"])  # mêmes listes que la dernière fois
+
+    def test_unticked_list_is_hidden_but_files_stay(self):
+        service.komoot_refresh(self.dirs, ["planned", "recorded"])
+        service.komoot_download(self.dirs, ["1", "2"], lambda m: None)
+        service.komoot_refresh(self.dirs, ["planned"])
+        self.assertEqual(set(self._items()), {"1"})
+        self.assertEqual(len(os.listdir(self.dirs.routes_in)), 2)
+        service.komoot_refresh(self.dirs, None)
+        self.assertEqual(set(self._items()), {"1"})
+        service.komoot_refresh(self.dirs, ["recorded"])
+        items = self._items()
+        self.assertEqual(set(items), {"2", "3"})
+        self.assertTrue(items["2"]["file"])
+
+    def test_old_single_list_cache_is_understood(self):
+        os.makedirs(os.path.join(self.dirs.root, "parcours"), exist_ok=True)
+        with open(os.path.join(self.dirs.root, "parcours", "komoot.json"), "w", encoding="utf-8") as f:
+            json.dump({"tours": [self._tour(2, "Cyclisme sur route", "2026-11-02")], "fetched": "2026-11-02 10:00:00", "kind": "recorded"}, f)
+        self.assertEqual(self.routelib.cached_kinds(self.routelib.komoot_cache(self.dirs)), ["recorded"])
+        service.komoot_refresh(self.dirs, ["planned"])
+        self.assertEqual(self.routelib.komoot_cache(self.dirs)["hidden"], {"2": "recorded"})
+
+    def _kept_files(self):
+        return sorted(n for n in os.listdir(self.dirs.routes_in) if n.endswith(".gpx"))
+
+    def _put_away(self):
+        d = os.path.join(self.dirs.routes_in, "supprimés de Komoot")
+        return os.listdir(d) if os.path.isdir(d) else []
+
+    def test_tour_deleted_on_komoot_is_put_away(self):
+        service.komoot_refresh(self.dirs, ["planned", "recorded"])
+        service.komoot_download(self.dirs, ["1", "2", "3"], lambda m: None)
+        with open(os.path.join(self.dirs.routes_in, "perso.gpx"), "wb") as f:  # fichier ajouté à la main: jamais touché
+            f.write(KomootModifiedTests._gpx([(46.0 + i * 0.001, 6.0) for i in range(50)]))
+        del self.lists["recorded"][1]  # le tour 3 est supprimé sur Komoot
+        res = service.komoot_refresh(self.dirs, None)
+        self.assertEqual((res["removed"], res["missing"]), (1, []))
+        self.assertNotIn("3", self._items())
+        self.assertEqual(len(self._kept_files()), 3)
+        self.assertEqual(len(self._put_away()), 1)  # rangé, pas effacé
+        self.assertEqual(service.komoot_refresh(self.dirs, None)["removed"], 0)
+
+    def test_empty_or_incomplete_list_removes_nothing(self):
+        service.komoot_refresh(self.dirs, ["planned", "recorded"])
+        service.komoot_download(self.dirs, ["1", "2", "3"], lambda m: None)
+        kept, self.lists["recorded"] = self.lists["recorded"], []
+        self.assertEqual(service.komoot_refresh(self.dirs, None)["removed"], 0)
+        self.assertEqual((len(self._kept_files()), self._put_away()), (3, []))
+        self.lists["recorded"] = kept[:1]  # relecture correcte ensuite: la suppression du tour 3 est alors constatée
+        self.assertEqual(service.komoot_refresh(self.dirs, None)["removed"], 1)
+        from unittest import mock
+        with mock.patch.object(service, "komoot_tours", lambda d, k="planned": {"tours": [dict(self.lists[k][0])], "complete": False}):
+            self.lists["planned"] = [self._tour(9, "Autre", "2026-11-04")]
+            self.assertEqual(service.komoot_refresh(self.dirs, None)["removed"], 0)
+
+    def test_leftovers_are_put_away_only_with_both_lists(self):
+        old = os.path.join(self.dirs.routes_in, self.komoot.gpx_filename(77, "Ancien", "2026-01-01"))
+        with open(old, "wb") as f:  # trace d'un tour supprimé avant que l'application ne s'en souvienne
+            f.write(KomootModifiedTests._gpx([(46.0 + i * 0.001, 6.0) for i in range(50)]))
+        self.assertEqual(service.komoot_refresh(self.dirs, ["planned"])["removed"], 0)
+        self.assertTrue(os.path.exists(old))
+        self.assertEqual(service.komoot_refresh(self.dirs, ["planned", "recorded"])["removed"], 1)
+        self.assertFalse(os.path.exists(old))
+
+    def test_deleted_tour_stays_on_the_device_and_says_so(self):
+        device = {"slot": 0, "name": "Sortie", "km": 5.0, "points": 50, "dplus": 0, "pts": [(45.0 + i * 0.001, 5.02) for i in range(50)], "source_id": "2"}
+        from unittest import mock
+        with mock.patch.object(self.routelib, "device_routes", lambda d, live=None: [dict(device)]):
+            service.komoot_refresh(self.dirs, ["planned", "recorded"])
+            service.komoot_download(self.dirs, ["2"], lambda m: None)
+            self.assertFalse(self._items()["2"]["deleted"])
+            del self.lists["recorded"][0]
+            service.komoot_refresh(self.dirs, None)
+            item = self._items()["2"]
+            self.assertEqual((item["on_device"], item["deleted"], item["file"]), (True, True, None))
+            service.komoot_refresh(self.dirs, None)
+            self.assertTrue(self._items()["2"]["deleted"])  # la mention reste aux actualisations suivantes
+
+    def test_unreadable_track_does_not_block_the_others(self):
+        service.komoot_refresh(self.dirs, ["planned", "recorded"])
+        self.broken = {1}
+        self.assertEqual(service.komoot_download(self.dirs, ["1", "2", "3"], lambda m: None), {"downloaded": 2, "failed": 1})
 
 
 class UpdateCheckTests(unittest.TestCase):

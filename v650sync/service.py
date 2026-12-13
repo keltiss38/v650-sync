@@ -195,20 +195,23 @@ def _clock_params(dt, last):
 
 
 def set_clock():
-    """RÈGLE l'heure du compteur sur celle du PC (requêtes 1 = heure système UTC, 3 = heure locale), puis relit l'heure."""
+    """RÈGLE l'heure du compteur sur celle du PC (requêtes 1 = heure système UTC, 3 = heure locale), puis relit le profil."""
     from datetime import datetime, timezone
 
-    now = datetime.now(timezone.utc)
-    local_now = datetime.now().astimezone()
-    offset_s = local_now.utcoffset().total_seconds()
-    if offset_s % 3600:
-        raise PftpError("décalage horaire non entier en heures: non géré")
-    tz_hours = int(offset_s // 3600)
     with device() as (dev, c):
+        # l'heure est prise une fois la session ouverte: avant, on a pu attendre des minutes la fin de la lecture des séances,
+        # et le compteur recevait l'heure du clic, donc en retard d'autant
+        now = datetime.now(timezone.utc)
+        local_now = now.astimezone()
+        offset_s = local_now.utcoffset().total_seconds()
+        if offset_s % 3600:
+            raise PftpError("décalage horaire non entier en heures: non géré")
+        tz_hours = int(offset_s // 3600)
         c.query(1, _clock_params(now, 1))  # heure système (UTC), trusted
         c.query(3, _clock_params(local_now.replace(tzinfo=None), tz_hours))  # heure locale + décalage
+        profile = _profile_from(c)
     return {"set_to_local": local_now.strftime("%Y-%m-%d %H:%M:%S"), "utc_offset_hours": tz_hours,
-            "device": read_profile()["local_time"]}
+            "device": profile["local_time"], "profile": profile}
 
 
 def sync(dirs, log=print, progress=None):
@@ -566,8 +569,10 @@ def komoot_logout(dirs):
 
 def komoot_tours(dirs, kind="planned"):
     user, token = _komoot_creds(dirs)
+    state = {}
     try:
-        return {"tours": komoot.list_tours(user, token, "tour_recorded" if kind == "recorded" else "tour_planned")}
+        tours = komoot.list_tours(user, token, "tour_recorded" if kind == "recorded" else "tour_planned", state)
+        return {"tours": tours, "complete": state.get("complete", True)}
     except komoot.KomootError as e:
         if "refusé" in str(e):  # jeton révoqué: on l'oublie pour proposer une nouvelle connexion
             komoot_logout(dirs)
@@ -583,11 +588,30 @@ def komoot_fetch(dirs, tour_id, name="", date="", preview=True):
     dest = os.path.join(dirs.routes_in, fname)
     with open(dest, "wb") as f:
         f.write(data)
+    _after_komoot_download(dirs, int(tour_id), dest)
     if not preview:
         return {"file": fname}
     out = preview_route(dest)
     out["file"] = fname
     return out
+
+
+def _after_komoot_download(dirs, tour_id, dest):
+    """Date le fichier au moins à la dernière modification Komoot connue, et range les anciennes versions du même parcours
+    (renommé depuis) dans « komoot/anciennes versions » : rien n'est effacé."""
+    import re
+
+    from . import routelib
+
+    tour = next((t for t in routelib.komoot_cache(dirs)["tours"] if str(t.get("id")) == str(tour_id)), None)
+    stamp = max(time.time(), (routelib.komoot_epoch((tour or {}).get("changed")) or 0) + 1)
+    os.utime(dest, (stamp, stamp))
+    for name in os.listdir(dirs.routes_in):
+        path = os.path.join(dirs.routes_in, name)
+        if path != dest and name.lower().endswith(".gpx") and re.match(rf"\d{{4}}-\d{{2}}-\d{{2}}_{tour_id}_.* - komoot\.gpx$", name):
+            old = os.path.join(dirs.routes_in, "anciennes versions")
+            os.makedirs(old, exist_ok=True)
+            os.replace(path, os.path.join(old, f"{time.strftime('%Y%m%d-%H%M%S')}_{name}"))
 
 
 def _source_id_of(gpx_path):
@@ -679,13 +703,23 @@ def update_route(dirs, slot, gpx_path, hd=False):
                 "note": "Éteignez puis rallumez le compteur pour voir la nouvelle trace."}
 
 
-def komoot_refresh(dirs, kind="planned"):
-    """Relit la liste des tours Komoot et la garde en cache. Renvoie le nombre de tours."""
+def komoot_refresh(dirs, kinds=("planned",)):
+    """Relit les listes de tours Komoot choisies, les réunit et les garde en cache. Range les traces des tours supprimés sur Komoot.
+    Renvoie le nombre de tours, le nombre de supprimés (« removed ») et les traces à télécharger: modifiées sur Komoot (« stale »)
+    et absentes du PC (« missing »)."""
     from . import routelib
 
-    tours = komoot_tours(dirs, kind)["tours"]
-    routelib.save_komoot_cache(dirs, tours)
-    return {"count": len(tours)}
+    if kinds is None:  # rafraîchissement automatique: mêmes listes que la dernière fois
+        kinds = routelib.cached_kinds(routelib.komoot_cache(dirs))
+    lists = {kind: komoot_tours(dirs, kind) for kind in kinds}  # une lecture qui échoue arrête tout: rien n'est rangé
+    tours = [{**t, "kind": kind} for kind in kinds for t in lists[kind]["tours"]]
+    # une liste vide ou incomplète ne prouve aucune suppression
+    sure = [kind for kind in kinds if lists[kind]["tours"] and lists[kind].get("complete", True)]
+    gone = routelib.deleted_tours(dirs, tours, sure)
+    routelib.save_komoot_cache(dirs, tours, kinds, gone)
+    routelib.put_away(dirs, gone)
+    stale, missing = routelib.traces_to_fetch(dirs)
+    return {"count": len(tours), "removed": len(gone), "stale": stale, "missing": missing}
 
 
 def komoot_download(dirs, ids, log=print, progress=None):
@@ -693,18 +727,24 @@ def komoot_download(dirs, ids, log=print, progress=None):
     from . import routelib
 
     cache = {str(t["id"]): t for t in routelib.komoot_cache(dirs)["tours"]}
-    done = 0
+    done, failed, streak = 0, 0, 0
     for i, tid in enumerate(ids):
         t = cache.get(str(tid))
         if not t:
             continue
         log(f"GPX de « {t['name']} »")
-        komoot_fetch(dirs, int(tid), t["name"], t.get("date", ""), preview=False)
-        done += 1
+        try:
+            komoot_fetch(dirs, int(tid), t["name"], t.get("date", ""), preview=False)
+            done, streak = done + 1, 0
+        except komoot.KomootError as e:  # un tour illisible ne bloque pas les autres ; Komoot qui refuse ou ne répond plus: on arrête
+            failed, streak = failed + 1, streak + 1
+            if streak >= 5 or any(w in str(e) for w in ("limite", "refusé", "injoignable")):
+                raise
+            log(f"Trace non récupérée : {t['name']}")
         if progress:
             progress(i + 1, len(ids))
         time.sleep(0.3)
-    return {"downloaded": done}
+    return {"downloaded": done, "failed": failed}
 
 
 def remove_route(slot):

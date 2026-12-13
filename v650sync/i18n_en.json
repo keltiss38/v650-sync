@@ -304,7 +304,6 @@
 "Une courbe tous les 100 m (500 m plus marquées). Environ 4 % de taille en plus.": "A line every 100 m (every 500 m more marked). About 4 % bigger.",
 "Une fabrication de carte est déjà en cours : suivez-la ci-dessous ou dans l'onglet Carte.": "A map build is already in progress: follow it below or in the Map tab.",
 "Une fabrication est déjà en cours : elle est suivie ci-dessous.": "A build is already in progress: it is followed below.",
-"Une lecture est en cours : elle sera interrompue proprement. Quitter ?": "A read is in progress: it will be stopped cleanly. Quit?",
 "Une opération": "An operation",
 "Vélo": "Bike",
 "Zone centrée sur": "Area centred on",
@@ -450,9 +449,79 @@
 "Date": "Date",
 "Étapes": "Steps",
 "Fermer": "Close",
-"Écrire les parcours à écrire": "Write the routes to write"
+"Écrire les parcours à écrire": "Write the routes to write",
+"modifié sur Komoot": "changed on Komoot",
+"Modifié sur Komoot": "Changed on Komoot",
+": la trace téléchargée est plus ancienne que votre dernière modification.": ": the downloaded track is older than your latest change.",
+"Télécharger la nouvelle trace": "Download the new track",
+"Filtres et tri": "Filters and sorting",
+"Actualiser depuis Komoot": "Refresh from Komoot",
+"Ajouter un fichier GPX (Komoot, etc.), ou déposez-le sur la liste": "Add a GPX file (Komoot, etc.), or drop it on the list",
+"Ajouter un fichier GPX": "Add a GPX file",
+"Afficher": "Show",
+"Réinitialiser": "Reset",
+"Choisissez un parcours pour voir son tracé et ses chiffres clés. Cochez-en pour les envoyer au compteur.": "Choose a route to see its track and key figures. Tick some to send them to the device.",
+"Compteur non détecté. Nouvelle recherche toutes les 10 secondes.": "Device not detected. Searching again every 10 seconds.",
+"Branchez-le au PC avec le câble USB et vérifiez qu'il est allumé. S'il est branché mais ne répond pas : débranchez puis rebranchez le câble.": "Connect it to the PC with the USB cable and check that it is on. If it is plugged in but does not answer: unplug the cable and plug it in again.",
+"Hors de la carte du compteur": "Outside the device's map",
+"Sur le compteur": "On the device",
+"Coché : à envoyer au compteur": "Ticked: to send to the device",
+"Modifié sur Komoot : la nouvelle trace n'est pas encore téléchargée": "Changed on Komoot: the new track is not downloaded yet",
+"Synchronisé : même trace que sur Komoot": "Synchronised: same track as on Komoot",
+"Différent de Komoot : cochez puis envoyez au compteur": "Different from Komoot: tick it and send it to the device",
+"Retirer ce filtre": "Remove this filter",
+"Komoot : connectez-vous dans l'onglet Connexions": "Komoot: sign in from the Connections tab",
+"Actualiser depuis Komoot (liste non chargée)": "Refresh from Komoot (list not loaded)",
+"Liste Komoot": "Komoot list",
+"Aucun parcours ne correspond aux filtres.": "No route matches the filters.",
+"Aucun parcours. Branchez le compteur, connectez Komoot ou déposez un fichier GPX ici.": "No routes. Plug in the device, connect Komoot or drop a GPX file here.",
+"Ces parcours sont déjà à jour sur le compteur": "These routes are already up to date on the device",
+"Carte…": "Map…",
+"Supprimer du compteur": "Delete from the device",
+"Tout décocher": "Untick all",
+"Envoyer au compteur ?": "Send to the device?",
+"Nouveaux parcours :": "New routes:",
+"Remplacés par la trace Komoot (nom et favori conservés, ancien fichier copié sur ce PC) :": "Replaced with the Komoot track (name and favourite kept, old file copied to this PC):",
+"Tracé standard (comme FlowSync). Redémarrez le compteur ensuite.": "Standard track (like FlowSync). Restart the device afterwards.",
+"Rien à envoyer : ces parcours sont déjà à jour sur le compteur.": "Nothing to send: these routes are already up to date on the device.",
+"Relecture différente pour certains.": "Read-back differs for some of them.",
+"Erreurs :": "Errors:",
+"Éteignez puis rallumez le compteur pour les voir.": "Turn the device off and on again to see them.",
+"HORS LIGNE": "OFFLINE",
+"RECHERCHE…": "SEARCHING…",
+"Date de dernière modification (Komoot, sinon compteur ou fichier)": "Last change (Komoot, otherwise device or file)",
+"Durée estimée par Komoot": "Duration estimated by Komoot",
+"Dénivelé positif": "Elevation gain",
+"Distance": "Distance",
+"Komoot : liste non chargée": "Komoot: list not loaded",
+"Compte Komoot…": "Komoot account…",
+"Komoot : choisir les listes et actualiser": "Komoot: choose the lists and refresh",
+"Relit les listes cochées et télécharge les traces nouvelles ou modifiées (60 par clic au plus)": "Reads the ticked lists again and downloads new or modified tracks (60 per click at most)",
+"sortie": "ride",
+"Sortie enregistrée sur Komoot": "Ride recorded on Komoot",
+"Durée estimée (h:min)": "Estimated duration (h:min)",
+"Durée connue seulement pour les parcours Komoot": "Duration is only known for Komoot routes",
+"Cochez au moins une liste Komoot.": "Tick at least one Komoot list.",
+"Fin de l'écriture sur le compteur, puis fermeture. Ne le débranchez pas.": "Finishing the write to the device, then closing. Do not unplug it.",
+"Lecture des traces sur Komoot…": "Reading tracks on Komoot…",
+"supprimé de Komoot": "deleted on Komoot",
+"Supprimé de Komoot": "Deleted on Komoot",
+": ce parcours est toujours sur le compteur. Le bouton « Supprimer » l'en retire.": ": this route is still on the device. The “Delete” button removes it.",
+"Ce parcours n'est plus dans la liste. Choisissez un autre parcours.": "This route is no longer in the list. Choose another one.",
+"Crans resserrés là où sont la plupart de vos parcours ; saisissez une valeur pour un réglage exact": "Finer steps where most of your routes are; type a value for an exact setting",
+"Lecture des parcours…": "Reading routes…",
+"Lecture des traces…": "Reading tracks…",
+"Lecture de la trace en cours": "Reading this track",
+"Comparaison avec la trace Komoot en cours": "Comparing with the Komoot track",
+"Disponible quand la lecture des traces est terminée": "Available once all tracks have been read",
+"L'heure sera réglée dès la fin de la lecture en cours…": "The time will be set as soon as the current read is finished…",
+"Réglage de l'heure…": "Setting the time…"
 },
 "pat": [
+[
+"Lecture des traces… {0} / {1}",
+"Reading tracks… {0} / {1}"
+],
 [
 "chemin distant refusé: {0}",
 "remote path refused: {0}"
@@ -1088,6 +1157,118 @@
 [
 "Supprimer ({0})",
 "Delete ({0})"
+],
+[
+"Télécharger les GPX manquants ou modifiés ({0})",
+"Download missing or changed GPX files ({0})"
+],
+[
+"{0} parcours modifiés sur Komoot : traces mises à jour.",
+"{0} routes changed on Komoot: tracks updated."
+],
+[
+"Hors de la carte du compteur : {0}",
+"Outside the device's map: {0}"
+],
+[
+"{0} itinéraires Komoot",
+"{0} Komoot routes"
+],
+[
+"{0} mis à jour",
+"{0} updated"
+],
+[
+"{0} / 20 sur le compteur",
+"{0} / 20 on the device"
+],
+[
+"Actualiser depuis Komoot (liste du {0})",
+"Refresh from Komoot (list of {0})"
+],
+[
+"Dénivelé positif ({0})",
+"Elevation gain ({0})"
+],
+[
+"{0} coché",
+"{0} ticked"
+],
+[
+"{0} cochés",
+"{0} ticked"
+],
+[
+"Envoyer au compteur ({0})",
+"Send to the device ({0})"
+],
+[
+"Supprimer du compteur ({0})",
+"Delete from the device ({0})"
+],
+[
+"Envoi au compteur {0} / {1} : {2}…",
+"Sending to the device {0} / {1}: {2}…"
+],
+[
+"{0} parcours envoyés au compteur.",
+"{0} routes sent to the device."
+],
+[
+"Komoot : liste du {0}",
+"Komoot: list of {0}"
+],
+[
+"{0} / 20 parcours sur le compteur",
+"{0} / 20 routes on the device"
+],
+[
+"{0} trace téléchargée",
+"{0} track downloaded"
+],
+[
+"{0} traces téléchargées",
+"{0} tracks downloaded"
+],
+[
+"{0} trace non récupérée",
+"{0} track not retrieved"
+],
+[
+"{0} traces non récupérées",
+"{0} tracks not retrieved"
+],
+[
+"reste {0} : actualisez à nouveau",
+"{0} left: refresh again"
+],
+[
+"Trace non récupérée : {0}",
+"Track not retrieved: {0}"
+],
+[
+"Lecture des traces sur Komoot… {0} / {1}",
+"Reading tracks on Komoot… {0} / {1}"
+],
+[
+"Komoot n° {0} : ce parcours n'est plus dans votre compte Komoot. Il reste sur le compteur tant que vous ne le supprimez pas.",
+"Komoot no. {0}: this route is no longer in your Komoot account. It stays on the device until you delete it."
+],
+[
+"Origine : Komoot n° {0} : ce parcours n'est plus dans votre compte Komoot. Il reste sur le compteur tant que vous ne le supprimez pas.",
+"Origin: Komoot no. {0}: this route is no longer in your Komoot account. It stays on the device until you delete it."
+],
+[
+"Fichier GPX « {0} » du dossier « komoot » de vos données (n° Komoot {1}, absent des listes cochées).",
+"GPX file “{0}” in the “komoot” folder of your data (Komoot no. {1}, not in the ticked lists)."
+],
+[
+"{0} supprimé de Komoot",
+"{0} deleted on Komoot"
+],
+[
+"{0} supprimés de Komoot",
+"{0} deleted on Komoot"
 ]
 ]
 }

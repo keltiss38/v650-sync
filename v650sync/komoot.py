@@ -101,11 +101,11 @@ def login(email, password):
     return {"username": username, "token": token}
 
 
-def list_tours(username, token, kind="tour_planned"):
+def list_tours(username, token, kind="tour_planned", state=None):
     """Tours enregistrés du compte: [{id, name, sport, km, date, up, down, duration_s}], les plus récents d'abord."""
     if kind not in ("tour_planned", "tour_recorded"):
         raise KomootError("type de tour inconnu")
-    out = []
+    out, complete = [], True
     for page in range(MAX_PAGES):
         raw = _request(f"/v007/users/{urllib.parse.quote(str(username), safe='')}/tours/", (username, token), "application/hal+json, application/json",
                        {"type": kind, "limit": PAGE_SIZE, "page": page, "sort_field": "date", "sort_direction": "desc"})
@@ -121,11 +121,15 @@ def list_tours(username, token, kind="tour_planned"):
                             "up": round(float(t.get("elevation_up") or 0)), "down": round(float(t.get("elevation_down") or 0)),
                             "duration_s": int(t.get("duration") or 0), "changed": str(t.get("changed_at") or "")})
             except (KeyError, ValueError, TypeError):
-                continue  # tour illisible: ignoré (comme kompy)
+                complete = False  # tour illisible: ignoré (comme kompy), la liste n'est donc pas entière
         info = payload.get("page") or {}
         has_next = (info.get("number", page) + 1 < info.get("totalPages", 0)) if info else bool((payload.get("_links") or {}).get("next"))
         if not tours or not has_next:
             break
+    else:
+        complete = False  # limite de pages atteinte
+    if state is not None:
+        state["complete"] = complete
     return out
 
 
